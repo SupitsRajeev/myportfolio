@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Gamepad2, MountainSnow, Tv } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -57,6 +58,13 @@ const education = [
     institution: "London Metropolitan University, via Islington College",
     period: "2022 – 2025",
   },
+];
+
+// Confirmed by Rajeev 2026-12-16.
+const hobbies = [
+  { label: "Trekking & hiking", Icon: MountainSnow },
+  { label: "Anime", Icon: Tv },
+  { label: "Gaming", Icon: Gamepad2 },
 ];
 
 const interests = ["Cybersecurity", "Web application security", "Networking", "Web development", "Artificial intelligence", "Machine learning", "Data analysis"];
@@ -133,6 +141,18 @@ export default function AboutPage() {
               {interests.map((i) => (
                 <li key={i} className="border border-line px-3 py-1.5 text-sm">
                   {i}
+                </li>
+              ))}
+            </ul>
+            <h3 className="label mt-10 text-subtle">Off the clock</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {hobbies.map(({ label, Icon }) => (
+                <li
+                  key={label}
+                  className="group inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-sm transition-colors hover:border-accent hover:text-accent"
+                >
+                  <Icon aria-hidden className="size-4 text-subtle transition-colors group-hover:text-accent" />
+                  {label}
                 </li>
               ))}
             </ul>

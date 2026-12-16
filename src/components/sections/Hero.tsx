@@ -45,7 +45,7 @@ export function Hero() {
 
         <div className="grid items-end gap-8 md:grid-cols-12">
           <div
-            className="order-first w-36 sm:w-44 md:order-last md:col-span-4 md:col-start-9 md:w-full md:max-w-[17rem] md:justify-self-end lg:col-span-3 lg:col-start-10"
+            className="order-first mx-auto w-44 py-6 sm:w-52 md:order-last md:col-span-4 md:col-start-9 md:w-full md:max-w-[18rem] md:self-center md:justify-self-center md:py-0 lg:max-w-[19rem]"
             data-hero-fade
             style={{ "--i": 1 } as React.CSSProperties}
           >

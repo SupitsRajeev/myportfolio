@@ -5,25 +5,68 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * Hero portrait: oval photo with
- * - a ring of text that flows around the oval, with a small accent dot orbiting it,
+ * Hero portrait in an arched "gallery window" frame, with
+ * - a line of text that flows up, over and down the outside of the arch,
+ * - a tiny original running figure (hood, scarf, swinging limbs) wall-running along it,
  * - a 3D tilt + light glare that follow the cursor,
- * - a slow "scan line" sweeping the photo (a nod to the security focus).
- * Motion only runs with prefers-reduced-motion: no-preference; tilt only on fine pointers.
+ * - a slow scan line sweeping the photo.
+ * Motion only runs with prefers-reduced-motion: no-preference; tilt only for mouse.
  */
 
-// Ring geometry (SVG units). The SVG sits 10% outside the oval on every side,
-// so its box is 1.2× the oval and keeps the same 3:4 ratio (120 × 160).
-const RX = 56;
-const RY = 74;
+// SVG box is 1.2× the photo (10% margin each side) → 120 × 160 units, photo at (10,13.3)–(110,146.7).
+// The arch path runs 6 units outside the photo: up the left side, over the top, down the right.
+const BOTTOM = 150;
+const R = 56;
 const CX = 60;
-const CY = 80;
-// Starts at the bottom so the loop's seam sits under the photo, not at the top.
-const RING = `M ${CX},${CY + RY} a ${RX},${RY} 0 1,1 0,${-RY * 2} a ${RX},${RY} 0 1,1 0,${RY * 2}`;
-// Ramanujan's approximation of the ellipse perimeter.
-const LAP = Math.PI * (3 * (RX + RY) - Math.sqrt((3 * RX + RY) * (RX + 3 * RY)));
-const PHRASE = "RAJEEV NEUPANE • SEO • SECURITY • KATHMANDU • ";
-const LAP_TEXT = PHRASE.repeat(3);
+const CY = 13.33 + 50; // centre of the photo's semicircular top
+const LEFT = CX - R;
+const RIGHT = CX + R;
+const ARCH = `M ${LEFT},${BOTTOM} L ${LEFT},${CY} A ${R},${R} 0 0,1 ${RIGHT},${CY} L ${RIGHT},${BOTTOM}`;
+const LAP = 2 * (BOTTOM - CY) + Math.PI * R;
+const PHRASE = "RAJEEV NEUPANE • SEO • SECURITY • TREKKING • ANIME • GAMING • ";
+
+/** Original running figure, ~9 units tall, feet at y=0, facing +x (the path direction). */
+function Runner({ motion }: { motion: boolean }) {
+  const swing = (from: number, to: number) =>
+    motion ? (
+      <animateTransform
+        attributeName="transform"
+        type="rotate"
+        values={`${from};${to};${from}`}
+        dur="0.42s"
+        repeatCount="indefinite"
+      />
+    ) : null;
+  return (
+    <g className="text-accent" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" fill="none">
+      {/* scarf trailing behind */}
+      <path d="M -0.2,-7.3 C -2,-7.6 -3.2,-6.6 -4.8,-7.2" strokeWidth="0.7">
+        {motion && (
+          <animate
+            attributeName="d"
+            dur="0.42s"
+            repeatCount="indefinite"
+            values="M -0.2,-7.3 C -2,-7.6 -3.2,-6.6 -4.8,-7.2;M -0.2,-7.3 C -2,-7 -3.2,-8 -4.8,-7.6;M -0.2,-7.3 C -2,-7.6 -3.2,-6.6 -4.8,-7.2"
+          />
+        )}
+      </path>
+      {/* head (hood) */}
+      <circle cx="0.9" cy="-8.1" r="1.25" fill="currentColor" stroke="none" />
+      {/* torso, leaning forward */}
+      <path d="M 0.6,-6.8 L -0.4,-3.4" strokeWidth="1.1" />
+      {/* arms */}
+      <g transform="translate(0.4 -6)">
+        <path d="M 0,0 L 1.6,1.4" strokeWidth="0.75">{swing(-50, 40)}</path>
+        <path d="M 0,0 L -1.6,1.4" strokeWidth="0.75">{swing(40, -50)}</path>
+      </g>
+      {/* legs */}
+      <g transform="translate(-0.4 -3.4)">
+        <path d="M 0,0 L 1.4,1.7 L 1.1,3.4" strokeWidth="0.85">{swing(-35, 35)}</path>
+        <path d="M 0,0 L -1.2,1.8 L -0.6,3.4" strokeWidth="0.85">{swing(35, -35)}</path>
+      </g>
+    </g>
+  );
+}
 
 export function HeroPortrait({ src, alt, caption }: { src: StaticImageData; alt: string; caption: React.ReactNode }) {
   const root = useRef<HTMLElement>(null);
@@ -41,73 +84,66 @@ export function HeroPortrait({ src, alt, caption }: { src: StaticImageData; alt:
     if (!motion || e.pointerType !== "mouse") return;
     const el = root.current!;
     const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width; // 0..1
+    const x = (e.clientX - r.left) / r.width;
     const y = (e.clientY - r.top) / r.height;
-    el.style.setProperty("--ry", `${(x - 0.5) * 14}deg`);
-    el.style.setProperty("--rx", `${(0.5 - y) * 14}deg`);
+    el.style.setProperty("--ry", `${(x - 0.5) * 12}deg`);
+    el.style.setProperty("--rx", `${(0.5 - y) * 12}deg`);
     el.style.setProperty("--gx", `${x * 100}%`);
     el.style.setProperty("--gy", `${y * 100}%`);
   };
   const onLeave = () => {
-    const el = root.current!;
-    el.style.setProperty("--rx", "0deg");
-    el.style.setProperty("--ry", "0deg");
+    root.current!.style.setProperty("--rx", "0deg");
+    root.current!.style.setProperty("--ry", "0deg");
   };
 
   return (
-    <figure
-      ref={root}
-      onPointerMove={onMove}
-      onPointerLeave={onLeave}
-      className="group/portrait [perspective:900px]"
-    >
+    <figure ref={root} onPointerMove={onMove} onPointerLeave={onLeave} className="group/portrait [perspective:900px]">
       <div className="relative transition-transform duration-500 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] [transform-style:preserve-3d]">
-        {/* Text ring + orbiting dot */}
         <svg
           aria-hidden
           viewBox="0 0 120 160"
           className="pointer-events-none absolute -inset-[10%] size-[120%] overflow-visible text-subtle"
         >
           <defs>
-            <path id="portrait-ring" d={RING} />
+            <path id="portrait-arch" d={ARCH} />
           </defs>
-          <text
-            className="font-mono uppercase"
-            fontSize="4.1"
-            letterSpacing="0.6"
-            fill="currentColor"
-            textLength={LAP * 2}
-            lengthAdjust="spacing"
-          >
-            <textPath href="#portrait-ring" startOffset="0">
-              {LAP_TEXT + LAP_TEXT}
-              {motion && (
-                <animate attributeName="startOffset" from="0" to={-LAP} dur="48s" repeatCount="indefinite" />
-              )}
+          {/* faint track line */}
+          <use href="#portrait-arch" fill="none" stroke="currentColor" strokeOpacity="0.18" strokeWidth="0.3" />
+          <text className="font-mono uppercase" fontSize="3.9" letterSpacing="0.5" fill="currentColor" dy="-1.2">
+            <textPath href="#portrait-arch" startOffset="0" textLength={LAP * 2} lengthAdjust="spacing">
+              {PHRASE.repeat(2) + PHRASE.repeat(2)}
+              {motion && <animate attributeName="startOffset" from="0" to={-LAP} dur="55s" repeatCount="indefinite" />}
             </textPath>
           </text>
-          <circle r="1.6" className="fill-accent" cx={motion ? 0 : CX} cy={motion ? 0 : CY + RY}>
-            {motion && (
-              <animateMotion dur="14s" repeatCount="indefinite" rotate="auto">
-                <mpath href="#portrait-ring" />
+          {/* the runner: wall-runs up, over and down the arch */}
+          {motion ? (
+            <g>
+              <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
+                <mpath href="#portrait-arch" />
               </animateMotion>
-            )}
-          </circle>
+              <g transform="translate(0 -0.6)">
+                <Runner motion />
+              </g>
+            </g>
+          ) : (
+            <g transform={`translate(${CX} ${CY - R - 0.6})`}>
+              <Runner motion={false} />
+            </g>
+          )}
         </svg>
 
-        {/* Photo */}
-        <div className="rounded-[50%] border border-line p-1.5 transition-colors duration-500 group-hover/portrait:border-line-strong">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-[50%] [transform:translateZ(0)]">
+        {/* Arched photo */}
+        <div className="rounded-t-full border border-line p-1.5 transition-colors duration-500 group-hover/portrait:border-line-strong">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-t-full [transform:translateZ(0)]">
             <Image
               src={src}
               alt={alt}
               fill
               priority
               placeholder="blur"
-              sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 12rem"
-              className="object-cover object-[50%_65%] grayscale transition-transform duration-700 ease-out group-hover/portrait:scale-[1.06]"
+              sizes="(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 12rem"
+              className="object-cover object-[50%_62%] grayscale transition-transform duration-700 ease-out group-hover/portrait:scale-[1.06]"
             />
-            {/* Scan line */}
             <span
               aria-hidden
               className={cn(
@@ -115,7 +151,6 @@ export function HeroPortrait({ src, alt, caption }: { src: StaticImageData; alt:
                 motion ? "animate-[portrait-scan_7s_ease-in-out_infinite]" : "hidden",
               )}
             />
-            {/* Cursor glare */}
             <span
               aria-hidden
               className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/portrait:opacity-100"
@@ -127,7 +162,9 @@ export function HeroPortrait({ src, alt, caption }: { src: StaticImageData; alt:
           </div>
         </div>
       </div>
-      <figcaption className="label mt-[14%] flex justify-center gap-2 whitespace-nowrap text-subtle sm:gap-3">{caption}</figcaption>
+      <figcaption className="label mt-[12%] flex justify-center gap-2 whitespace-nowrap text-subtle sm:gap-3">
+        {caption}
+      </figcaption>
     </figure>
   );
 }
