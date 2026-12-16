@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { navItems, site } from "@/data/site";
 import { cn } from "@/lib/cn";
-import { pad } from "@/lib/format";
+import { NavGlyph } from "@/components/ui/NavGlyph";
 
 function useActiveSection(enabled: boolean) {
   const [active, setActive] = useState<string | null>(null);
@@ -80,7 +80,7 @@ export function SiteHeader() {
 
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-8">
-            {navItems.map((item, i) => {
+            {navItems.map((item) => {
               const current = isCurrent(item.href, item.section);
               return (
                 <li key={item.href}>
@@ -88,13 +88,11 @@ export function SiteHeader() {
                     href={item.href}
                     aria-current={current ? (item.section ? "location" : "page") : undefined}
                     className={cn(
-                      "group flex items-baseline gap-1.5 text-sm transition-colors",
+                      "group flex items-center gap-2 text-sm transition-colors",
                       current ? "text-fg" : "text-muted hover:text-fg",
                     )}
                   >
-                    <span className={cn("font-mono text-[0.625rem]", current ? "text-accent" : "text-subtle")}>
-                      {pad(i + 1)}
-                    </span>
+                    <NavGlyph label={item.label} active={current} />
                     <span className="roll">
                       <span>{item.label}</span>
                       <span aria-hidden>{item.label}</span>
@@ -174,10 +172,10 @@ export function SiteHeader() {
                                 <Link
                                   href={item.href}
                                   onClick={() => setOpen(false)}
-                                  className="flex items-baseline justify-between py-4 font-display text-[clamp(2rem,9vw,3.5rem)] leading-none tracking-tight transition-colors hover:text-accent"
+                                  className="group flex items-center justify-between py-4 font-display text-[clamp(2rem,9vw,3.5rem)] leading-none tracking-tight transition-colors hover:text-accent"
                                 >
                                   {item.label}
-                                  <span className="font-mono text-xs text-subtle">{pad(i)}</span>
+                                  <NavGlyph label={item.label} className="size-4" />
                                 </Link>
                               </motion.li>
                             ),
