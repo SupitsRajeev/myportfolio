@@ -14,7 +14,7 @@ export default function NotFound() {
         404<span className="text-accent">.</span>
       </h1>
       <p className="mt-6 max-w-xl text-lead text-muted">
-        This page isn&apos;t in the index — it may have moved, or the link may be wrong. Even good sites have the odd
+        This page isn&apos;t in the index. It may have moved, or the link may be wrong. Even good sites have the odd
         broken URL.
       </p>
       <div className="mt-10 flex flex-wrap gap-3">

@@ -23,9 +23,9 @@ const registry: ArticleMeta[] = [
   {
     slug: "llm-hallucination-for-seo-teams",
     draft: true,
-    title: "Why AI writing tools make things up — and what content teams should do about it",
+    title: "Why AI writing tools make things up, and what content teams should do about it",
     description:
-      "A practical look at LLM hallucination research — why fluent answers can be false, how researchers detect it, and the checks content and SEO teams should build in.",
+      "A practical look at LLM hallucination research: why fluent answers can be false, how researchers detect it, and the checks content and SEO teams should build in.",
     category: "Artificial Intelligence",
     publishedAt: "2026-12-15",
     tags: ["AI", "Content Strategy", "E-E-A-T"],

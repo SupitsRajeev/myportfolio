@@ -9,9 +9,9 @@ export const site: SiteConfig = {
   name: "Rajeev Neupane",
   shortName: "RN",
   role: "SEO & Digital Growth Professional",
-  headline: "Making the right pages findable — and worth finding.",
+  headline: "Making the right pages findable, and worth finding.",
   description:
-    "Rajeev Neupane is an SEO and digital growth professional in Kathmandu, Nepal, working across technical SEO, content strategy, local SEO and analytics — with a background in technical support and a growing focus on cybersecurity.",
+    "Rajeev Neupane is an SEO and digital growth professional in Kathmandu, Nepal, working across technical SEO, content strategy, local SEO and analytics, with a background in technical support and a growing focus on cybersecurity.",
   location: { city: "Kathmandu", country: "Nepal", countryCode: "NP" },
   email: "neupanerajeev203@gmail.com", // public email from LinkedIn, approved 2026-12-16
   resumePath: undefined, // TBC — drop PDF into /public/resume and set path

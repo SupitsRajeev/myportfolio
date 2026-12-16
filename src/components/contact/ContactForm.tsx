@@ -44,7 +44,7 @@ export function ContactForm() {
         className="border border-accent/50 p-8 outline-none"
       >
         <Check aria-hidden className="size-6 text-accent" />
-        <p className="mt-4 text-h3">Message sent — thank you.</p>
+        <p className="mt-4 text-h3">Message sent. Thank you!</p>
         <p className="mt-2 text-muted">I&apos;ll get back to you at the email you provided.</p>
       </motion.div>
     );

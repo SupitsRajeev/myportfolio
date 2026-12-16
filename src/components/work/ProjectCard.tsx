@@ -32,7 +32,7 @@ export function ProjectCard({ project, index, headingLevel = 3 }: { project: Pro
               className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent"
             >
               {project.title}
-              <span className="sr-only"> — read case study</span>
+              <span className="sr-only">, read case study</span>
             </Link>
           </H>
         </div>

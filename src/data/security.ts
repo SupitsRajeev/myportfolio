@@ -9,7 +9,7 @@ import type { FocusArea, PracticeEntry } from "@/types/content";
 export const securityFocus: FocusArea[] = [
   {
     title: "Web application security",
-    body: "How common web vulnerabilities work, how they are found and how they are fixed — studied through the OWASP Top 10 and hands-on labs.",
+    body: "How common web vulnerabilities work, how they are found and how they are fixed, studied through the OWASP Top 10 and hands-on labs.",
     topics: ["OWASP Top 10", "Injection", "Authentication", "Access control"],
   },
   {
@@ -24,7 +24,7 @@ export const securityFocus: FocusArea[] = [
   },
   {
     title: "Where security meets SEO",
-    body: "Hacked sites lose rankings. Spam injection, malicious redirects and browser warnings are search problems as much as security problems — and I work on both sides.",
+    body: "Hacked sites lose rankings. Spam injection, malicious redirects and browser warnings are search problems as much as security problems, and I work on both sides.",
     topics: ["Hacked-site signals", "Search Console security issues", "Safe Browsing", "Recovery"],
   },
 ];

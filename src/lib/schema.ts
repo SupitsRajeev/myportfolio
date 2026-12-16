@@ -102,7 +102,7 @@ export function articleSchema(article: Article) {
 export function caseStudySchema(project: Project) {
   return {
     "@type": "CreativeWork",
-    name: `${project.title} — case study`,
+    name: `${project.title}: case study`,
     description: project.summary,
     url: absoluteUrl(`/work/${project.slug}`),
     creator: { "@id": personId },

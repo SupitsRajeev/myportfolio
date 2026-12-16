@@ -21,8 +21,8 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${site.name} — ${site.role} in ${site.location.city}`,
-    template: `%s — ${site.name}`,
+    default: `${site.name} | ${site.role} in ${site.location.city}`,
+    template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_GB",
     url: "/",
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} | ${site.role}`,
     description: site.description,
   },
   twitter: { card: "summary_large_image" },

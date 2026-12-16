@@ -16,7 +16,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "About Rajeev Neupane — an SEO professional in Kathmandu who moved from technical support into SEO research and strategy, and is now focusing on cybersecurity.",
+    "About Rajeev Neupane, an SEO professional in Kathmandu who moved from technical support into SEO research and strategy, and is now focusing on cybersecurity.",
   path: "/about",
   type: "profile",
 });
@@ -37,7 +37,7 @@ const principles = [
   },
   {
     title: "Measure honestly",
-    body: "Clear baselines, clean tracking and reports that show what changed — including what didn't work.",
+    body: "Clear baselines, clean tracking and reports that show what changed, including what didn't work.",
   },
   {
     title: "Keep learning",
@@ -48,7 +48,7 @@ const principles = [
 // From LinkedIn profile PDF, structure confirmed by Rajeev 2026-12-16.
 const education = [
   {
-    qualification: "MSc Information Technology — Computer Networking & IT Security",
+    qualification: "MSc Information Technology: Computer Networking & IT Security",
     institution: "Islington College, Kathmandu",
     period: "2025 – present",
   },
@@ -81,7 +81,7 @@ export default function AboutPage() {
         <div className="mt-12 grid gap-8 md:grid-cols-12">
           <div className="prose-site md:col-span-7 md:col-start-4">
             <p data-reveal>
-              My career began in technical support at ThinkMove Solutions — troubleshooting, documenting and learning how
+              My career began in technical support at ThinkMove Solutions: troubleshooting, documenting and learning how
               websites and systems behave when things go wrong. That curiosity about how things work led me to SEO.
             </p>
             <p data-reveal>
@@ -91,7 +91,7 @@ export default function AboutPage() {
             </p>
             <p data-reveal>
               Cybersecurity is where my focus is growing. Technical support showed me how systems fail; SEO showed me
-              how visibility attracts attention — including the wrong kind. I&apos;m now studying security seriously,
+              how visibility attracts attention, including the wrong kind. I&apos;m now studying security seriously,
               through coursework and hands-on labs, alongside interests in web development and AI/ML.
             </p>
           </div>

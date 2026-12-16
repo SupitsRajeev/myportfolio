@@ -10,7 +10,7 @@ export function DraftBadge({ show = true, className }: { show?: boolean; classNa
         "label inline-flex items-center gap-1.5 border border-draft/50 px-1.5 py-0.5 text-[0.625rem] text-draft",
         className,
       )}
-      title="Placeholder — hidden in production until verified"
+      title="Placeholder: hidden in production until verified"
     >
       <span aria-hidden className="size-1.5 bg-draft" />
       Draft · TBC

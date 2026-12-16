@@ -30,7 +30,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Let's talk about search."
-        intro="Roles, projects, collaborations or a question about SEO — send a note and I'll reply as soon as I can."
+        intro="Roles, projects, collaborations or a question about SEO? Send a note and I'll reply as soon as I can."
         crumbs={crumbs}
       />
       <section aria-label="Contact options" className="container-site grid gap-16 border-t border-line pt-12 pb-32 md:grid-cols-12">

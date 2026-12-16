@@ -27,7 +27,7 @@ export function Security({ index = 4 }: { index?: number }) {
               Visibility makes a site a target<span className="text-accent">.</span>
             </>
           }
-          intro="Alongside SEO, cybersecurity is my main area of study. Technical support and search work taught me how websites break and how they get found — security is learning how they get attacked, and how to stop it."
+          intro="Alongside SEO, cybersecurity is my main area of study. Technical support and search work taught me how websites break and how they get found. Security is learning how they get attacked, and how to stop it."
         />
       </Reveal>
 

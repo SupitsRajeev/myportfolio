@@ -65,7 +65,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
         from: process.env.CONTACT_FROM_EMAIL,
         to: [process.env.CONTACT_TO_EMAIL],
         reply_to: email,
-        subject: `[Portfolio] ${subject} — ${name}`,
+        subject: `[Portfolio] ${subject} from ${name}`,
         text: `Name: ${name}\nEmail: ${email}\nTopic: ${subject}\n\n${message}`,
       }),
       signal: AbortSignal.timeout(10_000),

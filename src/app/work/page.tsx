@@ -9,7 +9,7 @@ import { breadcrumbSchema, graph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Work — SEO Case Studies",
+  title: "Work: SEO Case Studies",
   description:
     "SEO case studies by Rajeev Neupane: technical SEO, content strategy, local SEO and analytics projects, documented with the research, approach and verified results.",
   path: "/work",
@@ -32,7 +32,7 @@ export default function WorkPage() {
       <PageHero
         eyebrow="Index of work"
         title="Search, made measurable."
-        intro="Selected SEO projects — each one documented from the starting problem to the verified outcome."
+        intro="Selected SEO projects, each one documented from the starting problem to the verified outcome."
         crumbs={crumbs}
       />
       <section aria-label="Projects" className="container-site pb-32">

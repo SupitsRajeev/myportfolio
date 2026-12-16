@@ -16,7 +16,7 @@ export function ExperienceTimeline({ index = 5, headingAs = "h2" }: { index?: nu
           id="experience-title"
           as={headingAs}
           title="Growing with the work."
-          intro="From troubleshooting systems to shaping search strategy — each role built on the one before it."
+          intro="From troubleshooting systems to shaping search strategy, each role built on the one before it."
         />
       </Reveal>
 
@@ -59,7 +59,7 @@ export function ExperienceTimeline({ index = 5, headingAs = "h2" }: { index?: nu
                       <ul className="mt-4 space-y-1.5 text-muted">
                         {responsibilities.map((r) => (
                           <li key={r} className="flex gap-3">
-                            <span aria-hidden className="text-subtle">—</span>
+                            <span aria-hidden className="text-subtle">·</span>
                             <MaybeTbc text={r} />
                           </li>
                         ))}

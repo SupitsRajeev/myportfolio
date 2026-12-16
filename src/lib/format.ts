@@ -13,7 +13,7 @@ export function formatDate(iso?: string): string | undefined {
 export function formatPeriod(start?: string, end?: string): string | undefined {
   if (!start && !end) return undefined;
   if (!start) return end === "present" ? "Current" : formatDate(end);
-  return `${formatDate(start)} — ${formatDate(end ?? "present")}`;
+  return `${formatDate(start)} – ${formatDate(end ?? "present")}`;
 }
 
 export const pad = (n: number) => String(n).padStart(2, "0");

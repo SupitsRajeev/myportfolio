@@ -67,7 +67,7 @@ export function SiteHeader() {
         <Link
           href="/"
           className="group flex items-center gap-3 font-display text-base font-medium tracking-tight"
-          aria-label={`${site.name} — home`}
+          aria-label={`${site.name}, home`}
         >
           <span
             aria-hidden

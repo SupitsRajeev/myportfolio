@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const project = getProject(slug);
   if (!project) return {};
   return pageMetadata({
-    title: `${project.title} — ${project.category} Case Study`,
+    title: `${project.title} | ${project.category} Case Study`,
     description: project.summary.startsWith("[TBC]")
       ? `${project.category} case study for ${project.client} (${project.industry}) by Rajeev Neupane.`
       : project.summary,
@@ -42,7 +42,7 @@ function Section({ n, section, children }: { n: number; section: CaseStudySectio
   return (
     <Reveal as="section" aria-labelledby={id} className="grid gap-6 border-t border-line py-12 md:grid-cols-12 md:py-16">
       <p className="label text-subtle md:col-span-3" data-reveal>
-        <span className="text-accent">{pad(n)}</span> — {section.heading}
+        <span className="text-accent">{pad(n)}</span> · {section.heading}
       </p>
       <div className="md:col-span-8 md:col-start-5">
         <h2 id={id} className="text-h3" data-reveal>

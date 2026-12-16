@@ -33,7 +33,7 @@ export const services: Service[] = [
     id: "local-seo",
     title: "Local SEO",
     description:
-      "Visibility where proximity matters. Google Business Profile, local landing pages, citations and reviews — structured so service businesses show up for the people near them.",
+      "Visibility where proximity matters. Google Business Profile, local landing pages, citations and reviews, structured so service businesses show up for the people near them.",
     deliverables: ["Business Profile optimisation", "Location pages", "Citation consistency"],
   },
   {

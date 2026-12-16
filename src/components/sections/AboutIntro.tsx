@@ -14,7 +14,7 @@ export function AboutIntro() {
         id="about-title"
         title={
           <>
-            Curious about how search works — <span className="text-muted">and obsessed with making it work.</span>
+            Curious about how search works, <span className="text-muted">and obsessed with making it work.</span>
           </>
         }
       />
@@ -22,13 +22,13 @@ export function AboutIntro() {
         <div className="space-y-6 text-lead text-muted md:col-span-6 md:col-start-4">
           <p data-reveal>
             I&apos;m Rajeev, an SEO professional based in Kathmandu. I started in technical support at ThinkMove
-            Solutions, moved into SEO research and analysis, and went on to become the company&apos;s SEO Officer — a path
+            Solutions, moved into SEO research and analysis, and went on to become the company&apos;s SEO Officer. It was a path
             that taught me to look at websites the way both people and search engines do.
           </p>
           <p data-reveal>
             My approach is simple: understand what the audience is searching for, make sure the right pages can be
             crawled and understood, and measure what actually changes. Beyond SEO, cybersecurity is my main focus of
-            study — the natural next step for someone who started out keeping systems running.
+            study: the natural next step for someone who started out keeping systems running.
           </p>
           <div data-reveal className="pt-2">
             <ButtonLink href="/about" variant="text" className="text-base">

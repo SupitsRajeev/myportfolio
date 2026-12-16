@@ -86,7 +86,7 @@ export function Hero() {
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-6 lg:col-span-5">
             <p className="text-lead text-muted" data-hero-fade style={{ "--i": 1 } as React.CSSProperties}>
-              I help organisations get found by the people already looking for them — through{" "}
+              I help organisations get found by the people already looking for them through{" "}
               <span className="text-fg">technical SEO</span>, <span className="text-fg">search-led content</span> and{" "}
               <span className="text-fg">analytics</span> that turn rankings into decisions and decisions into organic growth.
             </p>
@@ -129,10 +129,10 @@ export function Hero() {
               </div>
             </div>
             <p className="mt-3 font-display text-xl leading-snug tracking-tight text-serp">
-              {site.name} — {site.role} in {site.location.city}
+              {site.name} | {site.role} in {site.location.city}
             </p>
             <p className="mt-1.5 text-sm text-muted">
-              Technical SEO, content strategy, local SEO and analytics — planned around how people actually search, and measured by what it changes.
+              Technical SEO, content strategy, local SEO and analytics, planned around how people actually search, and measured by what it changes.
             </p>
             <ul className="label mt-4 flex flex-wrap gap-x-4 gap-y-2 text-subtle">
               {["Indexed", "Mobile-friendly", "Structured data"].map((c) => (
