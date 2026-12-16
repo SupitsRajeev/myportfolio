@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rajeev Neupane — Portfolio
 
-## Getting Started
+Personal portfolio for Rajeev Neupane, SEO & Digital Growth Professional (Kathmandu, Nepal).
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger · Motion · Radix Dialog · MDX · Zod · Resend · Vercel
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Node.js ≥ 20.9 (developed on 26.x)
+npm install
+cp .env.example .env.local   # fill in what you have
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script | Does |
+|---|---|
+| `npm run dev` | Dev server (drafts visible) |
+| `npm run build` | Production build (drafts hidden) |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npx tsc --noEmit` | Type-check (run `npx next typegen` first on a fresh clone) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/                 Routes: / about work/[slug] blog/[slug] contact, not-found,
+                       sitemap.ts, robots.ts, opengraph-image.tsx, icon.svg
+  components/
+    layout/            SiteHeader (nav + mobile menu), SiteFooter, BackToTop
+    sections/          Homepage sections (Hero, Clients, AboutIntro, Tools, Expertise,
+                       FeaturedProjects, ExperienceTimeline, ContactCta)
+    animations/        GSAP client islands: Reveal, Marquee, TimelineProgress,
+                       ImageReveal, Parallax
+    work/ blog/ contact/ analytics/ ui/
+  content/blog/        Article registry (index.ts) + one .mdx file per article
+  data/                site.ts, projects.ts, experience.ts, services.ts, tools.ts, clients.ts
+  lib/                 content access, drafts, seo, schema (JSON-LD), analytics, contact, gsap
+  types/content.ts     Content model (maps 1:1 to a future Sanity schema)
+mdx-components.tsx     MDX element overrides (heading ids, links, tables)
+```
 
-## Learn More
+## Editing content
 
-To learn more about Next.js, take a look at the following resources:
+All copy and data live in `src/data/*` and `src/content/blog/*`. Components never hard-code content.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Verified-only rule (drafts)
+- Unverified entries are marked `draft: true`; unverified strings start with `"[TBC]"`.
+- **Development:** drafts show with a yellow "Draft · TBC" badge.
+- **Production:** drafts and `[TBC]` strings are not rendered, draft routes 404, and they are excluded from the sitemap. Draft pages are `noindex` even when shown.
+- To review drafts on a Vercel Preview, set `NEXT_PUBLIC_SHOW_DRAFTS=true` **for Preview only**.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Common edits
+| Task | Where |
+|---|---|
+| Email, CV, availability, socials | `src/data/site.ts` (`email`, `resumePath`, `availability`, `socials`) |
+| CV file | Put the PDF in `public/resume/` and set `resumePath: "/resume/<file>.pdf"` |
+| Job dates and achievements | `src/data/experience.ts` (`start: "2024-03"`, `end: "present"`) |
+| Publish a project | `src/data/projects.ts`: fill in the case study sections, add `thumbnail`/`gallery` (images in `public/images/projects/`), then remove `draft: true` |
+| Show a metric | Add `outcome` / `results.metrics` **with `source`**. Only with client permission |
+| Client logos | `src/data/clients.ts`: `permission: true` plus `logo: "/images/clients/x.svg"` |
+| New article | Add an entry to `src/content/blog/index.ts` and create `src/content/blog/<slug>.mdx` |
 
-## Deploy on Vercel
+## Contact form
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+A Server Action (`src/app/contact/actions.ts`) validates input with Zod and sends mail through the Resend REST API (no SDK).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create a Resend account, then verify your domain (DNS records).
+2. Set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`, then redeploy.
+3. Until all three are set, the form is **not rendered**. Visitors see email/LinkedIn only, so there are no fake submissions.
+
+Spam protection: a honeypot field, a minimum fill time (3 s) and a per-IP rate limit (5 per 10 min, best-effort per instance). For stronger protection, add a Vercel Firewall rate-limit rule or Cloudflare Turnstile.
+
+## Analytics
+
+| Tool | Loads when | Config |
+|---|---|---|
+| Vercel Analytics + Speed Insights | Always, on Vercel only (cookieless) | Enable both in the Vercel dashboard |
+| Google Analytics 4 | `NEXT_PUBLIC_GA_ID` set **and** the visitor accepts the consent banner | `NEXT_PUBLIC_GA_ID` |
+| Microsoft Clarity | `NEXT_PUBLIC_CLARITY_ID` set **and** the visitor accepts | `NEXT_PUBLIC_CLARITY_ID` |
+
+The consent banner appears only if GA4 or Clarity is configured. Custom events (`src/lib/analytics.ts`) are `resume_download`, `contact_click`, `email_copy`, `outbound_click`, `project_view`, `form_submit` and `form_error`. They are emitted by one delegated click listener (`data-track` attributes) to avoid duplicates. GA4 page views are automatic.
+
+**Search Console:** set `NEXT_PUBLIC_GSC_VERIFICATION` (or verify by DNS), then submit `https://<domain>/sitemap.xml`.
+
+## SEO
+- Per-page title, description, canonical, Open Graph and Twitter tags (`src/lib/seo.ts`). A generated OG image is at `/opengraph-image`.
+- JSON-LD (`src/lib/schema.ts`): Person + WebSite (site-wide), BreadcrumbList (inner pages), BlogPosting (articles), CreativeWork (case studies). Properties with missing data are omitted.
+- `robots.txt` disallows crawling on non-production Vercel deployments.
+
+## Theme (dark / light)
+- Tokens live in `src/app/globals.css`: dark in `@theme`, light overrides in `[data-theme="light"]`. Use token utilities (`bg-bg`, `text-fg`, `text-accent`, …) and never raw hex, so both themes stay correct.
+- The default is dark. The visitor's choice is stored as `localStorage["rn-theme"]` and applied before paint by the inline script in `src/app/layout.tsx`.
+
+## Animation rules
+- GSAP handles scroll-driven work (reveals, marquee, timeline progress, image wipes, parallax). Motion handles UI (mobile menu, filters, copy button, form). No element is animated by both.
+- The hero reveal is **pure CSS** so the headline (the LCP element) paints immediately, with no wait for JS.
+- Everything respects `prefers-reduced-motion`. All content is visible without JS. There is no scroll hijacking.
+
+## Deployment (Vercel)
+
+1. Push this repository to GitHub.
+2. In Vercel, choose **Add New → Project**, import the repo, and keep the framework preset (Next.js).
+3. Add environment variables from `.env.example` (Production). At minimum, set `NEXT_PUBLIC_SITE_URL`.
+4. Deploy. Then go to **Settings → Domains**, add the custom domain and set the DNS records Vercel shows. HTTPS is issued automatically.
+5. Enable Web Analytics and Speed Insights in the project dashboard.
+6. Verify the domain in Google Search Console and submit the sitemap.
+
+## Maintenance
+- `npm outdated` monthly. Next.js upgrades follow `node_modules/next/dist/docs/` (see `AGENTS.md`).
+- After content changes, run `npm run build` locally to catch errors before pushing.
+- Re-check Lighthouse after adding images: use `next/image`, always set `alt`, and keep thumbnails ≤ 1920px.
