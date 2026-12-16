@@ -1,0 +1,63 @@
+> **Draft for Rajeev's review.** Written at the intersection of his SEO and cybersecurity work. Edit freely, and add your own examples before publishing.
+
+Most website owners don't notice a hack. Nothing looks broken on the homepage. What they notice weeks later is the symptom: traffic falls, strange pages appear in search results, or Chrome shows visitors a red warning screen.
+
+That is why a lot of hacks are discovered by SEOs first. If you work in search, you are often the first line of detection.
+
+## Why attackers target rankings
+
+A compromised site with good search visibility is valuable. Attackers use it to:
+
+- **Publish spam pages** that borrow the site's authority to rank for pharmaceuticals, gambling or counterfeit goods.
+- **Redirect visitors** to scams or malware, often only for visitors arriving from search, so the owner never sees it.
+- **Inject hidden links** that pass ranking signals to other sites.
+
+The owner's brand pays for all of it, in lost rankings, browser warnings and lost trust.
+
+## Common hacks that show up as SEO problems
+
+### Spam injection and keyword hacks
+
+Thousands of auto-generated pages appear on the domain, often in another language. The "Japanese keyword hack" is a well-known example. These pages are usually invisible from the site's own navigation.
+
+### Cloaking
+
+The site shows one version to search engine crawlers and another to people. Googlebot sees spam while the owner, browsing normally, sees nothing wrong.
+
+### Conditional redirects
+
+Visitors who click through from a search result are redirected elsewhere. Typing the URL directly works fine, so the problem is easy to dismiss.
+
+### Malware and phishing pages
+
+Browsers check sites against Google Safe Browsing. Once a site is flagged, visitors see a full-page warning and search traffic drops sharply.
+
+## Signs to watch for
+
+| Signal | Where you'll see it |
+|---|---|
+| A sudden jump in indexed pages | Search Console → Pages report |
+| Unfamiliar URLs or languages in results | A `site:yourdomain.com` search |
+| Queries you've never targeted | Search Console → Performance |
+| A "Security issues" or "Manual actions" notice | Search Console |
+| New owners or sitemaps you didn't add | Search Console settings |
+| Spikes in outbound links or new admin users | CMS and server logs |
+
+## How to respond
+
+1. **Confirm and contain.** Put the site in maintenance mode if needed, change all passwords, and revoke unknown users and API keys.
+2. **Find the entry point.** Outdated plugins, themes and weak or reused credentials are the usual suspects. Cleaning without closing the hole means re-infection.
+3. **Clean thoroughly.** Restore from a known-good backup where possible, and check files, the database and `.htaccess` or server configs for injected code.
+4. **Remove the spam from search.** Return `404` or `410` for spam URLs, and update your sitemaps.
+5. **Request a review.** Once the site is clean, use the Security issues report in Search Console to ask Google to review it.
+
+## Prevention is cheaper than recovery
+
+- Keep the CMS, plugins and themes updated, and remove what you don't use.
+- Use unique passwords and multi-factor authentication for every admin account.
+- Apply least privilege: not everyone needs administrator access.
+- Keep tested, off-site backups.
+- Serve everything over HTTPS and send sensible security headers.
+- Monitor Search Console. It is a free early-warning system.
+
+Security and SEO are often handled by different people. The sites that recover fastest are the ones where those people talk to each other.
