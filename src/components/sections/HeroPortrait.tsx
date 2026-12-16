@@ -1,69 +1,67 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
+import { Gamepad2, MountainSnow, Tv } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * Hero portrait in an arched "gallery window" frame, with
- * - a line of text that flows up, over and down the outside of the arch,
- * - a tiny original running figure (hood, scarf, swinging limbs) wall-running along it,
+ * Hero portrait in a clean arched frame, with
+ * - a tiny original spider hanging from the arch's keystone on a silk thread,
+ *   bobbing and swaying (an ordinary spider, not any character),
  * - a 3D tilt + light glare that follow the cursor,
- * - a slow scan line sweeping the photo.
+ * - a slow scan line sweeping the photo,
+ * - hobby chips underneath.
  * Motion only runs with prefers-reduced-motion: no-preference; tilt only for mouse.
  */
 
-// SVG box is 1.2× the photo (10% margin each side) → 120 × 160 units, photo at (10,13.3)–(110,146.7).
-// The arch path runs 6 units outside the photo: up the left side, over the top, down the right.
-const BOTTOM = 150;
-const R = 56;
+// SVG overlay is 1.2× the photo (10% margin each side) → 120 × 160 units; photo at (10,13.3)–(110,146.7).
+const R = 56; // outline arch radius (6 units outside the photo)
 const CX = 60;
 const CY = 13.33 + 50; // centre of the photo's semicircular top
-const LEFT = CX - R;
-const RIGHT = CX + R;
-const ARCH = `M ${LEFT},${BOTTOM} L ${LEFT},${CY} A ${R},${R} 0 0,1 ${RIGHT},${CY} L ${RIGHT},${BOTTOM}`;
-const LAP = 2 * (BOTTOM - CY) + Math.PI * R;
-const PHRASE = "RAJEEV NEUPANE • SEO • SECURITY • TREKKING • ANIME • GAMING • ";
+const BOTTOM = 150;
+const OUTLINE = `M ${CX - R},${BOTTOM} L ${CX - R},${CY} A ${R},${R} 0 0,1 ${CX + R},${CY} L ${CX + R},${BOTTOM}`;
+const ANCHOR_Y = CY - R; // keystone at the top of the outline
+const HANG = 30; // resting thread length
 
-/** Original running figure, ~9 units tall, feet at y=0, facing +x (the path direction). */
-function Runner({ motion }: { motion: boolean }) {
-  const swing = (from: number, to: number) =>
+const hobbies = [
+  { label: "Trekking", Icon: MountainSnow },
+  { label: "Anime", Icon: Tv },
+  { label: "Gaming", Icon: Gamepad2 },
+];
+
+/** Original little spider, ~7 units wide, centred on (0,0), hanging from its top. */
+function Spider({ motion }: { motion: boolean }) {
+  const wiggle = (deg: number, dur: string) =>
     motion ? (
-      <animateTransform
-        attributeName="transform"
-        type="rotate"
-        values={`${from};${to};${from}`}
-        dur="0.42s"
-        repeatCount="indefinite"
-      />
+      <animateTransform attributeName="transform" type="rotate" values={`0;${deg};0`} dur={dur} repeatCount="indefinite" />
     ) : null;
+  const legs = (side: 1 | -1) => (
+    <g stroke="currentColor" strokeWidth="0.45" strokeLinecap="round" strokeLinejoin="round" fill="none">
+      <g>
+        <path d={`M ${0.6 * side},-0.2 L ${2.4 * side},-1.8 L ${3.3 * side},-0.4`} />
+        {wiggle(8 * side, "0.9s")}
+      </g>
+      <g>
+        <path d={`M ${0.7 * side},0.3 L ${2.7 * side},-0.6 L ${3.5 * side},1`} />
+        {wiggle(-6 * side, "1.1s")}
+      </g>
+      <g>
+        <path d={`M ${0.7 * side},0.8 L ${2.6 * side},1.2 L ${3.2 * side},2.8`} />
+        {wiggle(7 * side, "1s")}
+      </g>
+      <g>
+        <path d={`M ${0.6 * side},1.2 L ${2.1 * side},2.5 L ${2.4 * side},4`} />
+        {wiggle(-8 * side, "0.8s")}
+      </g>
+    </g>
+  );
   return (
-    <g className="text-accent" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" fill="none">
-      {/* scarf trailing behind */}
-      <path d="M -0.2,-7.3 C -2,-7.6 -3.2,-6.6 -4.8,-7.2" strokeWidth="0.7">
-        {motion && (
-          <animate
-            attributeName="d"
-            dur="0.42s"
-            repeatCount="indefinite"
-            values="M -0.2,-7.3 C -2,-7.6 -3.2,-6.6 -4.8,-7.2;M -0.2,-7.3 C -2,-7 -3.2,-8 -4.8,-7.6;M -0.2,-7.3 C -2,-7.6 -3.2,-6.6 -4.8,-7.2"
-          />
-        )}
-      </path>
-      {/* head (hood) */}
-      <circle cx="0.9" cy="-8.1" r="1.25" fill="currentColor" stroke="none" />
-      {/* torso, leaning forward */}
-      <path d="M 0.6,-6.8 L -0.4,-3.4" strokeWidth="1.1" />
-      {/* arms */}
-      <g transform="translate(0.4 -6)">
-        <path d="M 0,0 L 1.6,1.4" strokeWidth="0.75">{swing(-50, 40)}</path>
-        <path d="M 0,0 L -1.6,1.4" strokeWidth="0.75">{swing(40, -50)}</path>
-      </g>
-      {/* legs */}
-      <g transform="translate(-0.4 -3.4)">
-        <path d="M 0,0 L 1.4,1.7 L 1.1,3.4" strokeWidth="0.85">{swing(-35, 35)}</path>
-        <path d="M 0,0 L -1.2,1.8 L -0.6,3.4" strokeWidth="0.85">{swing(35, -35)}</path>
-      </g>
+    <g className="text-accent">
+      {legs(1)}
+      {legs(-1)}
+      <circle cx="0" cy="-0.3" r="0.9" fill="currentColor" />
+      <ellipse cx="0" cy="1.6" rx="1.35" ry="1.7" fill="currentColor" />
     </g>
   );
 }
@@ -96,74 +94,98 @@ export function HeroPortrait({ src, alt, caption }: { src: StaticImageData; alt:
     root.current!.style.setProperty("--ry", "0deg");
   };
 
+  // Bob: thread length and spider position share the same keyframes.
+  const bob = `${HANG};${HANG + 9};${HANG - 3};${HANG}`;
+  const bobTimes = "0;0.45;0.8;1";
+
   return (
     <figure ref={root} onPointerMove={onMove} onPointerLeave={onLeave} className="group/portrait [perspective:900px]">
       <div className="relative transition-transform duration-500 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] [transform-style:preserve-3d]">
+        {/* Arched photo */}
+        <div className="relative aspect-[3/4] overflow-hidden rounded-t-full [transform:translateZ(0)]">
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            priority
+            placeholder="blur"
+            sizes="(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 12rem"
+            className="object-cover object-[50%_62%] grayscale transition-transform duration-700 ease-out group-hover/portrait:scale-[1.06]"
+          />
+          <span
+            aria-hidden
+            className={cn(
+              "pointer-events-none absolute inset-x-0 top-0 h-px bg-accent/80 shadow-[0_0_12px_2px_var(--color-accent)] mix-blend-screen",
+              motion ? "animate-[portrait-scan_7s_ease-in-out_infinite]" : "hidden",
+            )}
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/portrait:opacity-100"
+            style={{
+              background: "radial-gradient(circle at var(--gx,50%) var(--gy,30%), rgb(255 255 255 / 0.22), transparent 50%)",
+            }}
+          />
+        </div>
+
+        {/* Outline, keystone and hanging spider (above the photo) */}
         <svg
           aria-hidden
           viewBox="0 0 120 160"
-          className="pointer-events-none absolute -inset-[10%] size-[120%] overflow-visible text-subtle"
+          className="pointer-events-none absolute -inset-[10%] z-10 size-[120%] overflow-visible"
         >
-          <defs>
-            <path id="portrait-arch" d={ARCH} />
-          </defs>
-          {/* faint track line */}
-          <use href="#portrait-arch" fill="none" stroke="currentColor" strokeOpacity="0.18" strokeWidth="0.3" />
-          <text className="font-mono uppercase" fontSize="3.9" letterSpacing="0.5" fill="currentColor" dy="-1.2">
-            <textPath href="#portrait-arch" startOffset="0" textLength={LAP * 2} lengthAdjust="spacing">
-              {PHRASE.repeat(2) + PHRASE.repeat(2)}
-              {motion && <animate attributeName="startOffset" from="0" to={-LAP} dur="55s" repeatCount="indefinite" />}
-            </textPath>
-          </text>
-          {/* the runner: wall-runs up, over and down the arch */}
-          {motion ? (
-            <g>
-              <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
-                <mpath href="#portrait-arch" />
-              </animateMotion>
-              <g transform="translate(0 -0.6)">
-                <Runner motion />
-              </g>
-            </g>
-          ) : (
-            <g transform={`translate(${CX} ${CY - R - 0.6})`}>
-              <Runner motion={false} />
-            </g>
-          )}
-        </svg>
+          <path d={OUTLINE} fill="none" className="stroke-line-strong" strokeWidth="0.4" />
+          <path d={`M ${CX - R - 2.5},${BOTTOM} h 5 M ${CX + R - 2.5},${BOTTOM} h 5`} className="stroke-line-strong" strokeWidth="0.4" />
+          <rect x={CX - 1.6} y={ANCHOR_Y - 1.6} width="3.2" height="3.2" transform={`rotate(45 ${CX} ${ANCHOR_Y})`} className="fill-accent" />
 
-        {/* Arched photo */}
-        <div className="rounded-t-full border border-line p-1.5 transition-colors duration-500 group-hover/portrait:border-line-strong">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-t-full [transform:translateZ(0)]">
-            <Image
-              src={src}
-              alt={alt}
-              fill
-              priority
-              placeholder="blur"
-              sizes="(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 12rem"
-              className="object-cover object-[50%_62%] grayscale transition-transform duration-700 ease-out group-hover/portrait:scale-[1.06]"
-            />
-            <span
-              aria-hidden
-              className={cn(
-                "pointer-events-none absolute inset-x-0 top-0 h-px bg-accent/80 shadow-[0_0_12px_2px_var(--color-accent)] mix-blend-screen",
-                motion ? "animate-[portrait-scan_7s_ease-in-out_infinite]" : "hidden",
+          <g>
+            {motion && (
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values={`-5 ${CX} ${ANCHOR_Y};5 ${CX} ${ANCHOR_Y};-5 ${CX} ${ANCHOR_Y}`}
+                dur="3.6s"
+                repeatCount="indefinite"
+                calcMode="spline"
+                keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+              />
+            )}
+            {/* silk thread */}
+            <line x1={CX} y1={ANCHOR_Y} x2={CX} y2={ANCHOR_Y + HANG} stroke="white" strokeOpacity="0.55" strokeWidth="0.2">
+              {motion && (
+                <animate attributeName="y2" values={bob.split(";").map((h) => ANCHOR_Y + Number(h)).join(";")} keyTimes={bobTimes} dur="5s" repeatCount="indefinite" />
               )}
-            />
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/portrait:opacity-100"
-              style={{
-                background:
-                  "radial-gradient(circle at var(--gx,50%) var(--gy,30%), rgb(255 255 255 / 0.22), transparent 50%)",
-              }}
-            />
-          </div>
-        </div>
+            </line>
+            <g transform={`translate(${CX} ${ANCHOR_Y + HANG + 1})`}>
+              {motion && (
+                <animateTransform
+                  attributeName="transform"
+                  type="translate"
+                  values={bob.split(";").map((h) => `${CX} ${ANCHOR_Y + Number(h) + 1}`).join(";")}
+                  keyTimes={bobTimes}
+                  dur="5s"
+                  repeatCount="indefinite"
+                />
+              )}
+              <Spider motion={motion} />
+            </g>
+          </g>
+        </svg>
       </div>
-      <figcaption className="label mt-[12%] flex justify-center gap-2 whitespace-nowrap text-subtle sm:gap-3">
-        {caption}
+
+      <figcaption className="mt-[14%] flex flex-col items-center gap-3">
+        <span className="label flex justify-center gap-2 whitespace-nowrap text-subtle sm:gap-3">{caption}</span>
+        <ul aria-label="Hobbies" className="flex flex-wrap justify-center gap-1.5">
+          {hobbies.map(({ label, Icon }) => (
+            <li
+              key={label}
+              className="label inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-[0.625rem] text-muted transition-colors hover:border-accent hover:text-accent"
+            >
+              <Icon aria-hidden className="size-3" />
+              {label}
+            </li>
+          ))}
+        </ul>
       </figcaption>
     </figure>
   );
