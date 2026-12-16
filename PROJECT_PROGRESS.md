@@ -1,0 +1,125 @@
+# PROJECT_PROGRESS.md
+
+Project root: `~/Documents/Portfolio` · Next.js 16.5.1 · Node 26.15.0 (`~/.local/node`)
+
+| Phase | Status |
+|---|---|
+| 01 Discovery & reference analysis | ✅ Complete |
+| 02 Branding & content strategy | 🟡 Copy written; verified facts used; personal details pending (see checklist) |
+| 03 Design system | ✅ Complete ("Indexed" dark, approved 2026-12-15) |
+| 04 Project initialisation | ✅ Complete |
+| 05 Navigation & hero | ✅ Complete |
+| 06 Homepage | ✅ Complete (content-dependent parts render as drafts) |
+| 07 Projects & case studies | ✅ Built; all 3 projects are drafts pending permission and details |
+| 08 Blog & additional pages | ✅ Complete; 1 draft article for review |
+| 09 Animation & interactions | ✅ Complete |
+| 10 SEO & analytics | 🟡 Implemented; GA4 / Clarity / Resend / GSC pending credentials |
+| 11 Testing & optimisation | 🟡 Local QA done (below); re-test on Vercel after deploy |
+| 12 Deployment & docs | 🟡 README + .env.example done; GitHub/Vercel/domain need your accounts |
+
+---
+
+## Phases 03–11 — 2026-12-15
+
+**Completed**
+- Design tokens (`src/app/globals.css` `@theme`), fluid type scale, 12-col grid, mono label system, hairline layouts.
+- Content model (`src/types/content.ts`) and data files. Draft system: drafts are visible in dev, hidden plus 404 plus excluded from the sitemap in prod.
+- Layout: sticky header with numbered nav, active-section tracking and hover text-roll. Mobile menu (Radix Dialog + Motion: focus trap, Esc, focus return). Footer with wordmark and back-to-top. Skip link.
+- Homepage: Hero (search-result-snippet signature), client marquee (permission-gated), About, Tools, Expertise (sticky column), Featured work, Experience timeline (scroll progress), Contact CTA.
+- `/work` with a URL-synced accessible filter, and `/work/[slug]` with the 12-part case-study template. `/blog` with a category filter, `/blog/[slug]` (MDX, TOC, reading time, author, related). `/about`, `/contact` (Server Action + Zod + honeypot + timing + rate limit + Resend), custom 404.
+- SEO: per-page metadata, canonical, OG/Twitter, generated OG image, sitemap, robots (previews disallowed), JSON-LD (Person, WebSite, BreadcrumbList, BlogPosting, CreativeWork).
+- Analytics: Vercel Analytics + Speed Insights (Vercel only), GA4 + Clarity consent-gated, one delegated event listener.
+
+**Tests performed**
+- `tsc --noEmit` ✅ · `eslint` ✅ (0 problems) · `next build` ✅ (all routes static/SSG).
+- Route status: all pages 200. Unknown `/work/*`, `/blog/*` and other paths 404. In the prod build, draft routes 404 and the sitemap lists 5 URLs.
+- axe-core (WCAG 2.2 AA + best practice) on 8 pages: **0 violations** (fixed: missing home `<title>`, invalid `<dl>`).
+- Reduced motion: 0 hidden elements on every page.
+- Mobile 390px: no horizontal overflow. Menu focus trap, Esc close and focus return verified.
+- Lighthouse (mobile, simulated throttling, local prod build) for `/ /work /about /blog /contact`: **Performance 100, Accessibility 100, Best Practices 100, SEO 100**. LCP 0.8–0.9 s, TBT 0–10 ms, CLS 0.
+- Contact form (dummy credentials): server validation messages, graceful delivery failure (Resend 401), input kept, no console errors.
+- Bugs found and fixed: hero headline stuck off-screen (GSAP px/percent conflict); LCP 3.6 s → 0.9 s (CSS hero reveal); submit click swallowed by error-message layout shift; select value lost after failed submit; React key warning; OG image missing on inner pages.
+
+**Not yet verifiable:** real email delivery, GA4/Clarity events, Vercel Analytics, the production domain, field Core Web Vitals.
+
+**Build status:** ✅ passing
+
+### Missing-information checklist
+| Item | Needed for | Status |
+|---|---|---|
+| Dates for each ThinkMove role; confirm SEO Officer is current | Timeline, schema | ❌ |
+| Responsibilities and achievements per role | Timeline | ❌ |
+| Education: institution, programme (MSc IT – AI?), years | About | ❌ |
+| Public email | Contact, footer, schema | ❌ |
+| LinkedIn + other social URLs | Contact, footer, `sameAs` | ❌ |
+| CV PDF | Download CV buttons | ❌ |
+| Professional photo (optional) | About/OG | ❌ |
+| Availability status | Hero indicator | ❌ |
+| Per project: permission, role, period, case-study content, screenshots | Work | ❌ |
+| Bankrate 488%: timeframe, source, baseline, permission | Results | ❌ |
+| Client permissions | Marquee | ✅ Bankrate, Uniglobe, ThinkMove (text). Logos + NDIS names ❌ |
+| Confirm tool list (drafts: Ahrefs, Semrush, Screaming Frog, Kali, Nmap, Burp…) | Tools | ❌ |
+| Certifications (name, issuer, date, credential link) | Certifications, schema | ❌ (to be pasted) |
+| Labs/CTF platform, username/rank, profile link | Security → practice | ❌ |
+| Security tasks done at ThinkMove | Timeline | ❌ |
+| Review/approve the draft article | Blog | ❌ |
+| Domain name | Canonicals, Vercel | ❌ |
+| GA4 ID, Clarity ID, Resend key + verified domain, GSC token | Phase 10 | ⏳ |
+| GitHub + Vercel accounts | Phase 12 | ⏳ |
+
+## Change request — 2026-12-15: sliders + dark/light mode
+
+**Done**
+- Dark/light theme switch in the header and mobile menu (`src/components/ui/ThemeToggle.tsx`), light tokens in `globals.css`, a no-flash inline script in `layout.tsx`, and a theme-aware timeline (GSAP now scales only; colour comes from CSS).
+- Homepage featured work is now a slider (`src/components/work/WorkSlider.tsx`).
+- Client strip published (permission confirmed). The marquee loops seamlessly with short lists.
+- Header background made opaque (text showed through in light mode).
+
+**Tests:** tsc ✅ · eslint ✅ · build ✅ · axe 0 violations in **both themes** (7 pages light, 2 dark) · theme persists across reload · toggle works from the mobile menu · slider: next/prev, arrow keys, mouse drag (drag doesn't open the card), counter reaches 03/03 · mobile 390px no overflow · prod HTML shows 3 permitted clients and no NDIS · Lighthouse mobile `/` and `/work`: 100/100/100/100, LCP 0.8–0.9 s, CLS 0.
+
+## Change request — 2026-12-15: cybersecurity focus + certifications
+
+Positioning stays **SEO-first plus cybersecurity** (Rajeev's choice). Cyber is presented as his main **study** focus. Labs/CTFs and security work at ThinkMove are confirmed to exist; the details are TBC.
+
+**Done**
+- New homepage section **§04 Security** (`src/components/sections/Security.tsx`, data in `src/data/security.ts`): 4 study focus areas, a live "response headers" readout and a hands-on practice list (draft).
+- Security headers moved to one shared constant (`src/lib/security-headers.ts`). The server sends exactly what the page shows. Added HSTS and COOP.
+- **Certifications** section on home (§07) and About (`src/data/certifications.ts`). It is hidden until real entries exist. Published certs feed Person `hasCredential` JSON-LD.
+- Nav gains "Security". Section numbering updated. The About and home copy mentions the cyber focus. Draft tools added: Kali, Nmap, Wireshark, Burp, Metasploit, plus an IT & Support group. TBC security and support responsibilities added to the roles.
+- Draft article: "When a hacked website stops ranking" (`src/content/blog/hacked-sites-and-seo.mdx`).
+- LinkedIn not scraped (login wall and terms). Rajeev will paste the certifications.
+
+**Tests:** tsc ✅ · eslint ✅ · build ✅ · axe 0 violations (home dark + light, about, new article) · headers verified with `curl -I`.
+
+**Next:** fill in the checklist → publish drafts → deploy to Vercel → post-deploy QA (Phase 11 re-run on the live URL).
+
+## Update — 2026-12-16: LinkedIn profile PDF imported
+
+**Added (source: ~/Downloads/Profile.pdf):** ThinkMove role dates (Tech Support Sep–Dec 2024, SEO & Research Analyst Dec 2024–Sep 2025, SEO Officer Sep 2025–present), location, LinkedIn URL (footer, contact, `sameAs`), 2 AWS certifications published (shown on site + `hasCredential`), 2 certs as drafts (issuer unknown), education wording corrected (networking & IT security, not AI; still a draft).
+**Open questions:** education structure and years, issuers for Foundations of Cybersecurity / Introduction to Network Analysis, whether to publish neupanerajeev203@gmail.com, "Technical Support" vs "Technical Support Intern".
+**Tests:** tsc ✅ · eslint ✅ · `/` and `/about` 200 on dev server.
+
+## Update — 2026-12-16 (b)
+**Confirmed by Rajeev:** availability "Open to remote SEO, cybersecurity & AI work"; education (BSc (Hons) CS, London Met via Islington, 2022–2025; MSc IT Networking & IT Security, Islington, 2025–present); public email neupanerajeev203@gmail.com; Foundations of Cybersecurity issued by Google (Coursera); tools Ahrefs, Semrush, Screaming Frog, Kali, Nmap, Wireshark, Burp, Metasploit.
+**Hero photo:** `public/images/rajeev-mountains.jpg` (from IMG_1080, GPS/EXIF stripped). Oval frame applied in `Hero.tsx`; not yet visually QA'd (paused by Rajeev).
+**Still open:** Introduction to Network Analysis issuer; role bullets; labs/CTF; CV; project details; accounts/domain.
+**Tests:** tsc ✅ · eslint ✅ (0 problems) · `/`, `/about`, `/contact` 200.
+- 2026-12-16: Title confirmed as "Technical Support" (not Intern).
+- 2026-12-16: Introduction to Network Analysis → issuer Security Blue Team (published; all 4 certs live).
+
+## Update — 2026-12-16 (c): client logos
+- 8 brands in the client strip (permission confirmed by Rajeev): Bankrate Nepal, Uniglobe College, ThinkMove Solutions, Enabling Communities (replaces the "NDIS service providers" draft), Explore Nepal Trails, Blue Lake Adventure (travelagencyinnepal.com), Plan A Trek, TM Studio.
+- 7 logos taken from each brand's own site, trimmed, transparent, WebP, metadata-free, in `public/images/clients/`. Plan A Trek uses the site's dark-text variant (its header logo has white text). Uniglobe cropped to the logo (tagline and programme bar removed).
+- Shown in full colour on uniform white tiles (`Clients.tsx`); type gains `logoSize` + `url`.
+- Bankrate Nepal: logo still needed (site is behind a Vercel bot check), shown as a text tile for now.
+- Tests: tsc ✅ · eslint ✅ · `/` 200 · all 7 logos in the HTML · tile preview checked visually.
+
+## Update — 2026-12-16 (d): left ThinkMove
+- Rajeev has left ThinkMove Solutions. SEO Officer end date → Dec 2026 (per LinkedIn). `site.currentRole` removed: the hero now shows "Previously: SEO Officer, ThinkMove Solutions"; JSON-LD no longer has `jobTitle`/`worksFor`. Home and About copy moved to the past tense. ThinkMove stays in the client strip.
+- 2026-12-16 (e): client logos are greyscale by default and show full colour on hover, or on tap for touch screens (`src/components/ui/LogoTile.tsx`). tsc ✅ eslint ✅.
+- 2026-12-16 (f): the client strip (`Marquee.tsx`) can be dragged or swiped, with momentum that eases back to the 40 px/s leftward cruise; a sideways trackpad swipe over it scrubs it. Default speed unchanged; vertical page scroll doesn't affect it. Drags never toggle a logo; taps still do. Reduced motion: static list. tsc ✅ eslint ✅. Not yet tested by hand in a browser.
+- 2026-12-16 (g): Tools section shows a small icon badge per tool (`src/components/ui/ToolIcon.tsx`). Brand marks come from `simple-icons` (CC0, new dependency); Ahrefs, Screaming Frog, Nmap and the IT skills use Lucide icons. Monochrome, theme-aware, brighten on hover. tsc ✅ eslint ✅, checked visually on /about.
+- 2026-12-16 (h): real Ahrefs and Nmap marks (from their own sites, converted to single-colour masks in `public/images/tools/`) replace the stand-in icons. Screaming Frog still uses a stand-in (its site returned 403). **Production build ✅**, tsc ✅, eslint ✅.
+
+**Build status:** ✅ passing (2026-12-16)
+- 2026-12-16 (i): tool icons light up in their brand colour on hover (icon, faint tint, border). Brands too dark for the dark theme (Notion) fall back to the foreground colour. tsc ✅ eslint ✅, CSS and colour values checked in the served page.
