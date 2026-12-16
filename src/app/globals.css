@@ -351,3 +351,12 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Hero portrait scan line: sweeps down the photo and back */
+@keyframes portrait-scan {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  50% { top: 100%; opacity: 1; }
+  60% { opacity: 0; }
+  100% { top: 0%; opacity: 0; }
+}

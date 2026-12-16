@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { ArrowDown, Check } from "lucide-react";
 import portrait from "../../../public/images/rajeev-mountains.jpg";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { HeroPortrait } from "@/components/sections/HeroPortrait";
 import { DraftBadge } from "@/components/ui/DraftBadge";
 import { experience } from "@/data/experience";
 import { site } from "@/data/site";
@@ -29,7 +29,7 @@ export function Hero() {
       <div className="container-site flex flex-1 flex-col justify-between gap-12 pt-10 pb-8 md:pt-16">
         <div className="label flex flex-wrap items-center justify-between gap-4 text-subtle" data-hero-fade style={{ "--i": 0 } as React.CSSProperties}>
           <span>Portfolio / Index</span>
-          <span className="flex items-center gap-3">
+          <span className="flex min-w-0 flex-wrap items-center justify-end gap-x-3 gap-y-1">
             {site.availability && (
               <span className="flex items-center gap-2 text-fg">
                 <span className="relative flex size-2">
@@ -39,35 +39,28 @@ export function Hero() {
                 {site.availability.label}
               </span>
             )}
-            <span>27.7172° N, 85.3240° E</span>
+            <span className="hidden sm:inline">27.7172° N, 85.3240° E</span>
           </span>
         </div>
 
         <div className="grid items-end gap-8 md:grid-cols-12">
-          <figure
+          <div
             className="order-first w-36 sm:w-44 md:order-last md:col-span-4 md:col-start-9 md:w-full md:max-w-[17rem] md:justify-self-end lg:col-span-3 lg:col-start-10"
             data-hero-fade
             style={{ "--i": 1 } as React.CSSProperties}
           >
-            <div className="rounded-[50%] border border-line p-1.5">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-[50%]">
-              <Image
-                src={portrait}
-                alt="Rajeev Neupane standing on a rocky trail beneath snow-capped Himalayan peaks, in black and white"
-                fill
-                priority
-                placeholder="blur"
-                sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 12rem"
-                className="object-cover object-[50%_65%] grayscale"
-              />
-            </div>
-            </div>
-            <figcaption className="label mt-3 flex justify-center gap-3 text-subtle">
-              <span>Himalaya, Nepal</span>
-              <span aria-hidden>·</span>
-              <span>RN</span>
-            </figcaption>
-          </figure>
+            <HeroPortrait
+              src={portrait}
+              alt="Rajeev Neupane standing on a rocky trail beneath snow-capped Himalayan peaks, in black and white"
+              caption={
+                <>
+                  <span>Himalaya, Nepal</span>
+                  <span aria-hidden>·</span>
+                  <span>RN</span>
+                </>
+              }
+            />
+          </div>
           <h1 id="hero-title" className="font-display font-medium md:col-span-8">
             <span data-hero-line className="split-line text-display" style={{ "--i": 0 } as React.CSSProperties}>
               <span>Rajeev</span>

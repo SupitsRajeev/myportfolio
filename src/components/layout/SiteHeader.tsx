@@ -175,7 +175,7 @@ export function SiteHeader() {
                                   className="group flex items-center justify-between py-4 font-display text-[clamp(2rem,9vw,3.5rem)] leading-none tracking-tight transition-colors hover:text-accent"
                                 >
                                   {item.label}
-                                  <NavGlyph label={item.label} className="size-4" />
+                                  <NavGlyph label={item.label} className="size-6 [&>svg]:size-4" />
                                 </Link>
                               </motion.li>
                             ),

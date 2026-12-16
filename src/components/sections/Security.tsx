@@ -31,8 +31,8 @@ export function Security({ index = 4 }: { index?: number }) {
         />
       </Reveal>
 
-      <div className="mt-16 grid gap-12 lg:grid-cols-12">
-        <Reveal as="ol" className="grid self-start border-t border-l border-line sm:grid-cols-2 lg:col-span-7">
+      <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <Reveal as="ol" className="grid min-w-0 self-start border-t border-l border-line sm:grid-cols-2 lg:col-span-7">
           {securityFocus.map((area, i) => (
             <li key={area.title} data-reveal className="flex flex-col border-r border-b border-line p-6 md:p-8">
               <div className="flex items-center justify-between">
@@ -52,7 +52,7 @@ export function Security({ index = 4 }: { index?: number }) {
           ))}
         </Reveal>
 
-        <div className="space-y-10 lg:col-span-5">
+        <div className="min-w-0 space-y-10 lg:col-span-5">
           <Reveal>
             <figure data-reveal className="border border-line bg-surface font-mono text-[0.8125rem] leading-relaxed">
               <div className="flex items-center gap-2 border-b border-line px-4 py-3">
