@@ -7,3 +7,9 @@
 [build.environment]
   NODE_VERSION = "22"
   NEXT_TELEMETRY_DISABLED = "1"
+
+# Declared explicitly so the Next.js runtime always runs (SSR, routing,
+# Server Actions, images). Without it Netlify can publish the raw .next
+# folder as static files, which serves 404 for every page.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
