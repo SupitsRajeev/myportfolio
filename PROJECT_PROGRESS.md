@@ -162,3 +162,9 @@ Positioning stays **SEO-first plus cybersecurity** (Rajeev's choice). Cyber is p
 - Article diagrams: `-light.webp` variants of all 6 (same layouts, light palette) and `ThemedImage.tsx`, which renders both and lets CSS (`.theme-dark-only` / `.theme-light-only`) show the matching one; both lazy, so the hidden one never downloads.
 - theme-color meta updated to #f7f7f4. Dark theme values unchanged.
 - **Tests:** tsc ✅ · eslint ✅ · build ✅ · axe 0 violations on 7 pages × 2 themes · each theme shows and downloads only its own images · visual check of home, security, contact, article in light.
+
+## Update — 2026-12-17 (f): hero photo → lime duotone
+- Rajeev asked for a new style for the homepage photo; picked **A · lime duotone** from 4 mockups (duotone, halftone, ASCII, 1-bit dither). The photo (and the original IMG_1080) is black-and-white, so a natural-colour option needs a colour photo from him.
+- Pre-rendered per theme (not a CSS/SVG filter, which is heavy on the tilting/zooming element and uneven in Safari): `public/images/profile/rajeev-mountains-duotone-{dark,light}.webp`, gradient-mapped from `rajeev-mountains.jpg` (dark: #101010→#b7ff5a; light: #17330a→#c4ff7a), metadata-free. Kept the B&W original as the source.
+- `HeroPortrait` takes `src` + `lightSrc`, renders both with `.theme-dark-only/.theme-light-only`, both lazy + `fetchPriority="high"` so only the active theme's file downloads. Spider now dark ink (`text-accent-fill-ink`) and the thread grey, so they read on the lime sky. Alt text updated.
+- **Tests:** tsc ✅ · eslint ✅ · build ✅ · each theme downloads only its own photo (desktop + mobile) · axe 0 on `/` both themes · throttled LCP: desktop = hero photo at 1.28 s, mobile = headline at 0.25 s (both < 2.5 s).

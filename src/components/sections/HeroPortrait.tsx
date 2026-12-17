@@ -6,7 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * Hero portrait in a clean arched frame, with
+ * Hero portrait in a clean arched frame: a lime duotone of the photo
+ * (pre-rendered per theme, shadows→bg tone, highlights→lime), with
  * - a tiny original spider hanging from the arch's keystone on a silk thread,
  *   bobbing and swaying (an ordinary spider, not any character),
  * - a 3D tilt + light glare that follow the cursor,
@@ -57,7 +58,7 @@ function Spider({ motion }: { motion: boolean }) {
     </g>
   );
   return (
-    <g className="text-accent">
+    <g className="text-accent-fill-ink">
       {legs(1)}
       {legs(-1)}
       <circle cx="0" cy="-0.3" r="0.9" fill="currentColor" />
@@ -66,7 +67,17 @@ function Spider({ motion }: { motion: boolean }) {
   );
 }
 
-export function HeroPortrait({ src, alt, caption }: { src: StaticImageData; alt: string; caption: React.ReactNode }) {
+export function HeroPortrait({
+  src,
+  lightSrc,
+  alt,
+  caption,
+}: {
+  src: StaticImageData;
+  lightSrc: StaticImageData;
+  alt: string;
+  caption: React.ReactNode;
+}) {
   const root = useRef<HTMLElement>(null);
   const [motion, setMotion] = useState(false);
 
@@ -103,15 +114,27 @@ export function HeroPortrait({ src, alt, caption }: { src: StaticImageData; alt:
       <div className="relative transition-transform duration-500 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] [transform-style:preserve-3d]">
         {/* Arched photo */}
         <div className="relative aspect-[3/4] overflow-hidden rounded-t-full [transform:translateZ(0)]">
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            priority
-            placeholder="blur"
-            sizes="(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 12rem"
-            className="object-cover object-[50%_62%] grayscale transition-transform duration-700 ease-out group-hover/portrait:scale-[1.06]"
-          />
+          {/* One file per theme; CSS shows the matching one. Both lazy + high priority,
+              so the hidden theme's file is never downloaded (a preload would fetch it). */}
+          {[
+            { img: src, cls: "theme-dark-only" },
+            { img: lightSrc, cls: "theme-light-only" },
+          ].map(({ img, cls }) => (
+            <Image
+              key={cls}
+              src={img}
+              alt={alt}
+              fill
+              loading="lazy"
+              fetchPriority="high"
+              placeholder="blur"
+              sizes="(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 12rem"
+              className={cn(
+                cls,
+                "object-cover object-[50%_62%] transition-transform duration-700 ease-out group-hover/portrait:scale-[1.06]",
+              )}
+            />
+          ))}
           <span
             aria-hidden
             className={cn(
@@ -151,7 +174,7 @@ export function HeroPortrait({ src, alt, caption }: { src: StaticImageData; alt:
               />
             )}
             {/* silk thread */}
-            <line x1={CX} y1={ANCHOR_Y} x2={CX} y2={ANCHOR_Y + HANG} stroke="white" strokeOpacity="0.55" strokeWidth="0.2">
+            <line x1={CX} y1={ANCHOR_Y} x2={CX} y2={ANCHOR_Y + HANG} className="stroke-muted" strokeOpacity="0.9" strokeWidth="0.2">
               {motion && (
                 <animate attributeName="y2" values={bob.split(";").map((h) => ANCHOR_Y + Number(h)).join(";")} keyTimes={bobTimes} dur="5s" repeatCount="indefinite" />
               )}

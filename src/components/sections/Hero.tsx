@@ -1,5 +1,6 @@
 import { ArrowDown, Check } from "lucide-react";
-import portrait from "../../../public/images/rajeev-mountains.jpg";
+import portraitDark from "../../../public/images/profile/rajeev-mountains-duotone-dark.webp";
+import portraitLight from "../../../public/images/profile/rajeev-mountains-duotone-light.webp";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { HeroPortrait } from "@/components/sections/HeroPortrait";
 import { DraftBadge } from "@/components/ui/DraftBadge";
@@ -50,8 +51,9 @@ export function Hero() {
             style={{ "--i": 1 } as React.CSSProperties}
           >
             <HeroPortrait
-              src={portrait}
-              alt="Rajeev Neupane standing on a rocky trail beneath snow-capped Himalayan peaks, in black and white"
+              src={portraitDark}
+              lightSrc={portraitLight}
+              alt="Rajeev Neupane standing on a rocky trail beneath snow-capped Himalayan peaks, toned in lime green"
               caption={
                 <>
                   <span>Himalaya, Nepal</span>
