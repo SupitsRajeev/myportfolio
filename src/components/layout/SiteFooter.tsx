@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CopyEmail } from "@/components/ui/CopyEmail";
+import { Sunflower } from "@/components/ui/Sunflower";
 import { site } from "@/data/site";
 import { BackToTop } from "./BackToTop";
 
@@ -59,6 +60,7 @@ export function SiteFooter() {
           <p className="label text-subtle">
             © {new Date().getFullYear()} {site.name} · {site.location.city}, {site.location.country}
           </p>
+          <Sunflower />
           <BackToTop />
         </div>
       </div>
