@@ -2,35 +2,89 @@
 
 import { Check, ChevronDown, Loader2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useActionState, useEffect, useRef, useState } from "react";
-import { sendContact } from "@/app/contact/actions";
+import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
-import { contactSchema, type ContactInput, type ContactState } from "@/lib/contact";
+import {
+  contactSchema,
+  NETLIFY_FORM_NAME,
+  NETLIFY_FORM_PATH,
+  type ContactInput,
+  type ContactState,
+} from "@/lib/contact";
 
 const topics = contactSchema.shape.subject.options;
+const MIN_FILL_MS = 3000;
+const SEND_FAILED = "Your message couldn't be sent right now. Please try again or email me directly.";
 
+/**
+ * Contact form delivered by Netlify Forms. Validates with the shared Zod
+ * schema, then POSTs URL-encoded data to the static form definition
+ * (public/__forms.html). Success is shown only after Netlify accepts it.
+ */
 export function ContactForm() {
-  const [state, action, pending] = useActionState<ContactState, FormData>(sendContact, { status: "idle" });
-  const [clientErrors, setClientErrors] = useState<Partial<Record<keyof ContactInput, string>>>({});
-  const [startedAt, setStartedAt] = useState("");
+  const [state, setState] = useState<ContactState>({ status: "idle" });
+  const [errors, setErrors] = useState<Partial<Record<keyof ContactInput, string>>>({});
+  const startedAt = useRef(0);
   const statusRef = useRef<HTMLDivElement>(null);
 
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- timestamp must be client-side
-  useEffect(() => setStartedAt(String(Date.now())), []);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   useEffect(() => {
     if (state.status === "success") track("form_submit", { form: "contact" });
     if (state.status === "error") track("form_error", { form: "contact" });
-    if (state.status !== "idle") statusRef.current?.focus();
+    if (state.status === "success" || state.status === "error") statusRef.current?.focus();
   }, [state]);
-
-  const errors = { ...(state.status === "error" ? state.fieldErrors : {}), ...clientErrors };
-  const values = state.status === "error" ? state.values ?? {} : {};
 
   function validateField(name: keyof ContactInput, value: string) {
     const r = contactSchema.shape[name].safeParse(value);
-    setClientErrors((e) => ({ ...e, [name]: r.success ? undefined : r.error.issues[0]?.message }));
+    setErrors((e) => ({ ...e, [name]: r.success ? undefined : r.error.issues[0]?.message }));
+  }
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+
+    const parsed = contactSchema.safeParse({
+      name: String(data.get("name") ?? ""),
+      email: String(data.get("email") ?? ""),
+      subject: String(data.get("subject") ?? ""),
+      message: String(data.get("message") ?? ""),
+    });
+    if (!parsed.success) {
+      const fieldErrors: Partial<Record<keyof ContactInput, string>> = {};
+      for (const issue of parsed.error.issues) {
+        const k = issue.path[0] as keyof ContactInput;
+        fieldErrors[k] ??= issue.message;
+      }
+      setErrors(fieldErrors);
+      setState({ status: "error", message: "Please check the highlighted fields." });
+      return;
+    }
+
+    // Bots: honeypot filled, or a valid form completed implausibly fast.
+    // Checked after validation so a person clicking early sees field errors, not a fake success.
+    if (data.get("company_site") || Date.now() - startedAt.current < MIN_FILL_MS) {
+      setState({ status: "success" });
+      return;
+    }
+
+    setErrors({});
+    setState({ status: "sending" });
+    const body = new URLSearchParams({ "form-name": NETLIFY_FORM_NAME, company_site: "", ...parsed.data });
+    try {
+      const res = await fetch(NETLIFY_FORM_PATH, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
+        signal: AbortSignal.timeout(15_000),
+      });
+      setState(res.ok ? { status: "success" } : { status: "error", message: SEND_FAILED });
+    } catch {
+      setState({ status: "error", message: SEND_FAILED });
+    }
   }
 
   if (state.status === "success") {
@@ -50,6 +104,8 @@ export function ContactForm() {
     );
   }
 
+  const pending = state.status === "sending";
+
   const field = (name: keyof ContactInput) => ({
     id: `contact-${name}`,
     name,
@@ -61,7 +117,6 @@ export function ContactForm() {
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       if (errors[name]) validateField(name, e.target.value);
     },
-    defaultValue: values[name],
   });
 
   const inputCls = (name: keyof ContactInput) =>
@@ -79,7 +134,7 @@ export function ContactForm() {
   );
 
   return (
-    <form action={action} noValidate className="space-y-6">
+    <form name={NETLIFY_FORM_NAME} onSubmit={onSubmit} noValidate className="space-y-6">
       <div ref={statusRef} tabIndex={-1} role="alert" className="outline-none">
         <AnimatePresence>
           {state.status === "error" && (
@@ -96,14 +151,13 @@ export function ContactForm() {
         </AnimatePresence>
       </div>
 
-      {/* Spam traps — hidden from people and assistive tech */}
+      {/* Spam trap, hidden from people and assistive tech (also Netlify's honeypot field) */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>
           Company website
           <input type="text" name="company_site" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <input type="hidden" name="started_at" value={startedAt} />
 
       <div className="grid gap-8 sm:grid-cols-2">
         <div>
@@ -119,15 +173,14 @@ export function ContactForm() {
       </div>
       <div>
         <label htmlFor="contact-subject" className="label text-subtle">Topic</label>
-        {/* key: remount so the kept value survives React's post-action form reset */}
-        <div className="relative" key={values.subject ?? "empty"}>
-        <select {...field("subject")} required className={cn(inputCls("subject"), "appearance-none pr-8")} defaultValue={values.subject ?? ""}>
-          <option value="" disabled className="bg-surface">Choose a topic</option>
-          {topics.map((t) => (
-            <option key={t} value={t} className="bg-surface">{t}</option>
-          ))}
-        </select>
-        <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-0 size-4 -translate-y-1/2 text-subtle" />
+        <div className="relative">
+          <select {...field("subject")} required className={cn(inputCls("subject"), "appearance-none pr-8")} defaultValue="">
+            <option value="" disabled className="bg-surface">Choose a topic</option>
+            {topics.map((t) => (
+              <option key={t} value={t} className="bg-surface">{t}</option>
+            ))}
+          </select>
+          <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-0 size-4 -translate-y-1/2 text-subtle" />
         </div>
         {err("subject")}
       </div>

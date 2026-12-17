@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Form definitions</title>
+</head>
+<body>
+<!--
+  Netlify Forms detection file. Netlify scans this static file at deploy time
+  to register the "contact" form, and the site's React form POSTs to this path.
+  Field names must match src/components/contact/ContactForm.tsx exactly.
+-->
+<form name="contact" method="POST" data-netlify="true" netlify-honeypot="company_site" hidden>
+  <input type="hidden" name="form-name" value="contact">
+  <input type="text" name="company_site">
+  <input type="text" name="name">
+  <input type="email" name="email">
+  <select name="subject">
+    <option value="Job opportunity">Job opportunity</option>
+    <option value="SEO project">SEO project</option>
+    <option value="Collaboration">Collaboration</option>
+    <option value="Other">Other</option>
+  </select>
+  <textarea name="message"></textarea>
+</form>
+</body>
+</html>

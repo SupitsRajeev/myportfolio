@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { CopyEmail } from "@/components/ui/CopyEmail";
-import { DraftBadge } from "@/components/ui/DraftBadge";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
 import { site } from "@/data/site";
-import { contactDeliveryConfigured } from "@/lib/contact";
+import { contactFormAvailable } from "@/lib/contact";
 import { SHOW_DRAFTS } from "@/lib/drafts";
 import { breadcrumbSchema, graph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -22,7 +21,7 @@ const crumbs = [
 ];
 
 export default function ContactPage() {
-  const formEnabled = contactDeliveryConfigured();
+  const formEnabled = contactFormAvailable(SHOW_DRAFTS);
   const hasDirect = Boolean(site.email || site.socials.length);
 
   return (
@@ -35,20 +34,8 @@ export default function ContactPage() {
       />
       <section aria-label="Contact options" className="container-site grid gap-16 border-t border-line pt-12 pb-32 md:grid-cols-12">
         <div className="md:col-span-7">
-          {formEnabled ? (
-            <ContactForm />
-          ) : (
-            SHOW_DRAFTS && (
-              <div className="border border-dashed border-draft/50 p-6 text-sm text-muted">
-                <DraftBadge />
-                <p className="mt-3">
-                  Contact form is hidden until delivery is configured (RESEND_API_KEY, CONTACT_TO_EMAIL,
-                  CONTACT_FROM_EMAIL). See README → Contact form.
-                </p>
-              </div>
-            )
-          )}
-          {!formEnabled && !hasDirect && !SHOW_DRAFTS && (
+          {formEnabled && <ContactForm />}
+          {!formEnabled && !hasDirect && (
             <p className="text-lead text-muted">Contact details will be published here shortly.</p>
           )}
         </div>

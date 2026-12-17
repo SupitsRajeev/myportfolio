@@ -2,7 +2,7 @@
 
 Personal portfolio for Rajeev Neupane, SEO & Digital Growth Professional (Kathmandu, Nepal).
 
-**Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger · Motion · Radix Dialog · MDX · Zod · Resend · Netlify
+**Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger · Motion · Radix Dialog · MDX · Zod · Netlify (hosting + Forms)
 
 ## Quick start
 
@@ -64,13 +64,13 @@ All copy and data live in `src/data/*` and `src/content/blog/*`. Components neve
 
 ## Contact form
 
-A Server Action (`src/app/contact/actions.ts`) validates input with Zod and sends mail through the Resend REST API (no SDK).
+The form is delivered by **Netlify Forms** (no API keys). `public/__forms.html` is a static copy of the form that Netlify detects at deploy time; the React form (`src/components/contact/ContactForm.tsx`) validates with the shared Zod schema (`src/lib/contact.ts`) and POSTs URL-encoded data to that path. Success is shown only after Netlify accepts the submission. Spam protection: honeypot (`company_site`, also Netlify's `netlify-honeypot`), a minimum fill time and Netlify's built-in spam filter.
 
-1. Create a Resend account, then verify your domain (DNS records).
-2. Set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`, then redeploy.
-3. Until all three are set, the form is **not rendered**. Visitors see email/LinkedIn only, so there are no fake submissions.
+1. Netlify → **Forms → Enable form detection**, then redeploy.
+2. Netlify → **Forms → Form notifications → Add notification → Email notification**, form `contact`, your email address.
+3. Submissions also appear under **Forms → contact** in the dashboard. Free plan: 100 submissions/month.
 
-Spam protection: a honeypot field, a minimum fill time (3 s) and a per-IP rate limit (5 per 10 min, best-effort per instance). For stronger protection, add a Netlify rate-limiting rule or Cloudflare Turnstile.
+The form renders only in Netlify builds (`NETLIFY=true`) and in local dev. Locally, submissions show an error, since only Netlify processes the POST. If you change a field, update `public/__forms.html` to match.
 
 ## Analytics
 

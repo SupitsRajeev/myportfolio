@@ -140,3 +140,10 @@ Positioning stays **SEO-first plus cybersecurity** (Rajeev's choice). Cyber is p
 - BlogPosting `image` is now an ImageObject (url, width, height, caption). Journal list rows show the featured image as a thumbnail (decorative, `alt=""`, since the title is the link). The social share card is still the generated title card.
 - Reading time ignores `<Figure>` markup.
 - **Tests:** tsc ✅ · eslint ✅ · build ✅ · img attributes checked in served HTML · featured image preloaded · axe 0 violations (both articles, blog list; dark + light) · no overflow at 390 px · visual check desktop + mobile.
+
+## Update — 2026-12-17 (c): contact form → Netlify Forms
+- Rajeev chose Netlify Forms over Resend (no API key). Resend Server Action removed; no env vars needed for the form.
+- `public/__forms.html` (static, noindex) registers the `contact` form with Netlify (`data-netlify`, `netlify-honeypot="company_site"`). `ContactForm.tsx` validates with the shared Zod schema, then POSTs URL-encoded data there; success only after Netlify returns 2xx. Honeypot + 3 s minimum fill time (checked after validation) + Netlify spam filter. The per-IP rate limit is gone (it needed a server action).
+- The form renders only in Netlify builds (`NETLIFY=true`) and in local dev; elsewhere the page shows email/LinkedIn only.
+- **Rajeev to do after deploy:** Netlify → Forms → Enable form detection → redeploy → Form notifications → Email notification → neupanerajeev203@gmail.com. Then send a live test.
+- **Tests:** tsc ✅ · eslint ✅ · build ✅ (with and without NETLIFY) · browser: validation errors, honest error on failed POST with values kept, success with Netlify mocked (payload checked), bot path posts nothing · axe 0 violations on /contact.
