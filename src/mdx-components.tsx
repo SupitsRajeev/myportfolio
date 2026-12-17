@@ -1,7 +1,7 @@
 import type { MDXComponents } from "mdx/types";
-import Image from "next/image";
 import Link from "next/link";
 import type { ComponentPropsWithoutRef } from "react";
+import { ThemedImage } from "@/components/ui/ThemedImage";
 import { slugify, textOf } from "@/lib/slugify";
 
 function Anchor({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
@@ -13,12 +13,12 @@ function Anchor({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
 
 /**
  * In-article image: <figure> + <figcaption>, explicit width/height (no layout
- * shift), responsive `sizes`, lazy-loaded, served as AVIF/WebP by next/image.
+ * shift), responsive `sizes`, lazy-loaded, served as AVIF/WebP by next/image, with a light-theme variant.
  */
 function Figure({ src, alt, width, height, caption }: { src: string; alt: string; width: number; height: number; caption?: string }) {
   return (
     <figure className="my-10">
-      <Image
+      <ThemedImage
         src={src}
         alt={alt}
         width={width}

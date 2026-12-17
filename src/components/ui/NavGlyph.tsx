@@ -30,17 +30,17 @@ function Kunai({ className, strokeWidth = 2 }: { className?: string; strokeWidth
   );
 }
 
-type Glyph = { Icon: LucideIcon | typeof Kunai; color: string };
+type Glyph = { Icon: LucideIcon | typeof Kunai; color: string; light: string };
 
 const glyphs: Record<string, Glyph> = {
-  Home: { Icon: House, color: "#9bb0a0" },
-  About: { Icon: Volleyball, color: "#f2a93b" }, // a volleyball mid-rally
-  Expertise: { Icon: Flame, color: "#5b8cff" }, // a blue flame
-  Security: { Icon: Kunai, color: "#b9c2cc" }, // a kunai
-  Work: { Icon: Hand, color: "#e8735a" }, // a raised hand sign
-  Experience: { Icon: Flower2, color: "#f08fb0" }, // a blossom
-  Journal: { Icon: Scroll, color: "#d9b26f" }, // a scroll
-  Contact: { Icon: Origami, color: "#c6f04f" }, // a paper crane
+  Home: { Icon: House, color: "#9bb0a0", light: "#4f6b57" },
+  About: { Icon: Volleyball, color: "#f2a93b", light: "#b86e00" }, // a volleyball mid-rally
+  Expertise: { Icon: Flame, color: "#5b8cff", light: "#2f5fe0" }, // a blue flame
+  Security: { Icon: Kunai, color: "#b9c2cc", light: "#56616b" }, // a kunai
+  Work: { Icon: Hand, color: "#e8735a", light: "#c4472c" }, // a raised hand sign
+  Experience: { Icon: Flower2, color: "#f08fb0", light: "#c03a72" }, // a blossom
+  Journal: { Icon: Scroll, color: "#d9b26f", light: "#946512" }, // a scroll
+  Contact: { Icon: Origami, color: "#c6f04f", light: "#4d8a00" }, // a paper crane
 };
 
 export function NavGlyph({ label, active, className }: { label: string; active?: boolean; className?: string }) {
@@ -50,8 +50,9 @@ export function NavGlyph({ label, active, className }: { label: string; active?:
   return (
     <span
       aria-hidden
-      style={{ color: g.color }}
+      style={{ "--glyph": g.color, "--glyph-light": g.light } as React.CSSProperties}
       className={cn(
+        "text-(--glyph) in-data-[theme=light]:text-(--glyph-light)",
         "relative grid size-4 shrink-0 place-items-center rounded-[4px] transition-[opacity,transform,box-shadow] duration-300",
         "before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-15",
         active ? "opacity-100 ring-1 ring-current ring-offset-1 ring-offset-bg" : "opacity-70 group-hover:opacity-100",

@@ -153,3 +153,12 @@ Positioning stays **SEO-first plus cybersecurity** (Rajeev's choice). Cyber is p
 - One rhythm now: `.section` = clamp(3rem, 5.5vw, 5rem) each side; new `.section-end` (last block before footer or a `.section`) and `.section-stack` (two-step gap) in `globals.css`. Applied on About, Work, Blog, Contact; Tools no longer drops its top padding.
 - Measured (visible ink to ink): homepage and About sections 158 px apart at 1440 px, 96 px at 390 px; 79/48 px before the footer on every page (was 320/160 and 80–320 mixed).
 - tsc ✅ · eslint ✅ · build ✅ · checked visually desktop + mobile.
+
+## Update — 2026-12-17 (e): light theme colours
+- Rajeev likes dark mode; light mode looked off. Problems found: muddy beige page (#f4f3ef) with cards darker than the page, a dull olive accent (#3d7400) that lost the lime identity, pastel nav icons that vanished on light, and dark article diagrams sitting as black slabs.
+- New light "paper" palette in `globals.css`: bg #f7f7f4, white surfaces, cleaner lines, accent text #2f7a00 (≥ 4.5:1 on every light surface; contrast figures in the CSS comment).
+- New tokens `--color-accent-fill` / `--color-accent-fill-ink`: lime #b7ff5a with dark ink for solid accents (primary buttons, contact submit, active filters, skip link, consent button) in **both** themes. Buttons now invert to fg/bg on hover.
+- Nav glyphs get a deeper light-theme colour each (`NavGlyph.tsx`, `in-data-[theme=light]` variant).
+- Article diagrams: `-light.webp` variants of all 6 (same layouts, light palette) and `ThemedImage.tsx`, which renders both and lets CSS (`.theme-dark-only` / `.theme-light-only`) show the matching one; both lazy, so the hidden one never downloads.
+- theme-color meta updated to #f7f7f4. Dark theme values unchanged.
+- **Tests:** tsc ✅ · eslint ✅ · build ✅ · axe 0 violations on 7 pages × 2 themes · each theme shows and downloads only its own images · visual check of home, security, contact, article in light.

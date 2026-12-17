@@ -54,18 +54,18 @@ export function WorkGrid({
               onClick={() => select(c)}
               className={cn(
                 "label relative isolate inline-flex min-h-10 items-center gap-2 border px-3 transition-colors",
-                on ? "border-accent text-accent-ink" : "border-line text-muted hover:border-fg hover:text-fg",
+                on ? "border-accent-fill text-accent-fill-ink" : "border-line text-muted hover:border-fg hover:text-fg",
               )}
             >
               {on && (
                 <motion.span
                   layoutId="filter-pill"
-                  className="absolute inset-0 -z-10 bg-accent"
+                  className="absolute inset-0 -z-10 bg-accent-fill"
                   transition={{ duration: reduce ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
                 />
               )}
               {c}
-              <span className={on ? "text-accent-ink/70" : "text-subtle"}>{count}</span>
+              <span className={on ? "text-accent-fill-ink/70" : "text-subtle"}>{count}</span>
             </button>
           );
         })}

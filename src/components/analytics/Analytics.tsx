@@ -86,7 +86,7 @@ export function Analytics() {
             <button
               type="button"
               onClick={() => decide("granted")}
-              className="min-h-10 bg-accent px-4 text-sm font-medium text-accent-ink hover:bg-fg"
+              className="min-h-10 bg-accent-fill px-4 text-sm font-medium text-accent-fill-ink hover:bg-fg hover:text-bg"
             >
               Allow analytics
             </button>

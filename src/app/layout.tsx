@@ -52,7 +52,7 @@ export const viewport: Viewport = {
  * Runs before first paint: applies the saved theme (default dark — the
  * brand's primary look) so there is no flash of the wrong theme.
  */
-const themeScript = `(function(){try{var t=localStorage.getItem("rn-theme");if(t!=="light"&&t!=="dark")t="dark";var d=document.documentElement;d.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#f4f3ef":"#101010";}catch(e){}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem("rn-theme");if(t!=="light"&&t!=="dark")t="dark";var d=document.documentElement;d.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#f7f7f4":"#101010";}catch(e){}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -68,7 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="grain">
         <a
           href="#main"
-          className="label fixed top-3 left-3 z-100 -translate-y-24 bg-accent px-4 py-3 text-accent-ink transition-transform focus:translate-y-0"
+          className="label fixed top-3 left-3 z-100 -translate-y-24 bg-accent-fill px-4 py-3 text-accent-fill-ink transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>

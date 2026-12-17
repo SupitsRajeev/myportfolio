@@ -19,7 +19,7 @@ interface Props {
 
 const styles: Record<Variant, string> = {
   primary:
-    "bg-accent text-accent-ink hover:bg-fg border border-accent hover:border-fg",
+    "bg-accent-fill text-accent-fill-ink hover:bg-fg hover:text-bg border border-accent-fill hover:border-fg",
   ghost: "border border-line-strong text-fg hover:border-fg",
   text: "text-fg underline decoration-line-strong underline-offset-[6px] hover:decoration-accent px-0!",
 };

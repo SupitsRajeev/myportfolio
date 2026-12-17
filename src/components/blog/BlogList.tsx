@@ -25,7 +25,7 @@ export function BlogList({
               onClick={() => setFilter(c)}
               className={cn(
                 "label min-h-10 border px-3 transition-colors",
-                filter === c ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:border-fg hover:text-fg",
+                filter === c ? "border-accent-fill bg-accent-fill text-accent-fill-ink" : "border-line text-muted hover:border-fg hover:text-fg",
               )}
             >
               {c}

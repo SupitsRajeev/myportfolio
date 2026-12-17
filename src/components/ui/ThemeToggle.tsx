@@ -24,7 +24,7 @@ function applyTheme(next: Theme) {
   } catch {
     /* private mode — theme still applies for this visit */
   }
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#f4f3ef" : "#101010");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#f7f7f4" : "#101010");
 }
 
 /**

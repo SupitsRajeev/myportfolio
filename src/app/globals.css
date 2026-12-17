@@ -18,6 +18,9 @@
   --color-line-strong: #3a3a3a;
   --color-accent: #b7ff5a;
   --color-accent-ink: #101010; /* text on accent */
+  /* Solid accent surfaces (buttons, active filters): lime with dark ink in both themes */
+  --color-accent-fill: #b7ff5a;
+  --color-accent-fill-ink: #101010;
   --color-danger: #ff7a6b;
   --color-draft: #ffd166;
   --color-serp: #9ec5ff; /* search-result title blue (hero snippet) */
@@ -58,17 +61,23 @@
 /* Light theme — same token names, so every utility switches automatically.
    Accent darkens for AA contrast as text; ink on accent flips to white. */
 [data-theme="light"] {
+  /* "Paper": near-white page, white cards that lift off it, the same lime
+     as dark mode for solid fills, and a deeper green for accent text.
+     Contrast on bg / white surface: fg 17.6 / 18.9, muted 8.3 / 8.9,
+     subtle 5.7 / 6.1, accent 5.0 / 5.4, lime fill vs ink 15.7. */
   color-scheme: light;
-  --color-bg: #f4f3ef;
-  --color-surface: #ebeae4;
-  --color-surface-2: #e2e1da;
+  --color-bg: #f7f7f4;
+  --color-surface: #ffffff;
+  --color-surface-2: #efefeb;
   --color-fg: #111111;
-  --color-muted: #4f4f4f;
-  --color-subtle: #646464;
-  --color-line: #d6d4cc;
-  --color-line-strong: #b5b3aa;
-  --color-accent: #3d7400;
+  --color-muted: #4a4a48;
+  --color-subtle: #62625f;
+  --color-line: #e4e3de;
+  --color-line-strong: #c9c8c1;
+  --color-accent: #2f7a00;
   --color-accent-ink: #ffffff;
+  --color-accent-fill: #b7ff5a;
+  --color-accent-fill-ink: #111111;
   --color-danger: #b3261e;
   --color-draft: #7a5600;
   --color-serp: #1a0dab;
@@ -323,6 +332,12 @@
   z-index: 100;
   opacity: 0.035;
 }
+/* Themed image pairs (ThemedImage.tsx): show the one matching the theme. */
+[data-theme="light"] .theme-dark-only,
+:root:not([data-theme="light"]) .theme-light-only {
+  display: none;
+}
+
 [data-theme="light"] .grain::after {
   opacity: 0.05;
   mix-blend-mode: multiply;

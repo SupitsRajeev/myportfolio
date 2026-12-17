@@ -193,7 +193,7 @@ export function ContactForm() {
         type="submit"
         disabled={pending}
         whileTap={{ scale: 0.98 }}
-        className="inline-flex min-h-12 items-center gap-3 bg-accent px-6 font-medium text-accent-ink transition-colors hover:bg-fg disabled:opacity-60"
+        className="inline-flex min-h-12 items-center gap-3 bg-accent-fill px-6 font-medium text-accent-fill-ink transition-colors hover:bg-fg hover:text-bg disabled:opacity-60"
       >
         {pending && <Loader2 aria-hidden className="size-4 animate-spin" />}
         {pending ? "Sending…" : "Send message"}

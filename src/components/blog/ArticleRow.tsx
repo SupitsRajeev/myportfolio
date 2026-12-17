@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { DraftBadge } from "@/components/ui/DraftBadge";
+import { ThemedImage } from "@/components/ui/ThemedImage";
 import { formatDate } from "@/lib/format";
 import type { Article } from "@/types/content";
 
@@ -26,7 +26,7 @@ export function ArticleRow({ article, headingLevel = 2 }: { article: Article; he
       </div>
       <div className="hidden justify-end md:col-span-2 md:flex">
         {article.image ? (
-          <Image src={article.image.src} alt="" width={192} height={108} sizes="192px" className="h-auto w-full max-w-48 self-start border border-line" />
+          <ThemedImage src={article.image.src} alt="" width={192} height={108} sizes="192px" className="h-auto w-full max-w-48 self-start border border-line" />
         ) : (
           <ArrowUpRight aria-hidden className="size-6 text-subtle transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent" />
         )}

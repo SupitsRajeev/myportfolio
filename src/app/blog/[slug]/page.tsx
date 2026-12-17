@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleFaq } from "@/components/blog/ArticleFaq";
@@ -7,6 +6,7 @@ import { ArticleRow } from "@/components/blog/ArticleRow";
 import { DraftBadge } from "@/components/ui/DraftBadge";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
+import { ThemedImage } from "@/components/ui/ThemedImage";
 import { site } from "@/data/site";
 import { FAQ_ID } from "@/content/blog";
 import { getArticle, getArticles, getRelatedArticles } from "@/lib/content";
@@ -63,7 +63,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
 
       {article.image && (
         <figure className="container-site pb-12 md:pb-16">
-          <Image
+          <ThemedImage
             src={article.image.src}
             alt={article.image.alt}
             width={article.image.width}
