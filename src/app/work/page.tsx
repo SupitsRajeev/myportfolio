@@ -35,7 +35,7 @@ export default function WorkPage() {
         intro="Selected SEO projects, each one documented from the starting problem to the verified outcome."
         crumbs={crumbs}
       />
-      <section aria-label="Projects" className="container-site pb-32">
+      <section aria-label="Projects" className="container-site section-end">
         {projects.length > 0 ? (
           <WorkGrid
             projects={projects.map(({ slug, category }) => ({ slug, category }))}

@@ -147,3 +147,9 @@ Positioning stays **SEO-first plus cybersecurity** (Rajeev's choice). Cyber is p
 - The form renders only in Netlify builds (`NETLIFY=true`) and in local dev; elsewhere the page shows email/LinkedIn only.
 - **Rajeev to do after deploy:** Netlify → Forms → Enable form detection → redeploy → Form notifications → Email notification → neupanerajeev203@gmail.com. Then send a live test.
 - **Tests:** tsc ✅ · eslint ✅ · build ✅ (with and without NETLIFY) · browser: validation errors, honest error on failed POST with values kept, success with Netlify mocked (payload checked), bot path posts nothing · axe 0 violations on /contact.
+
+## Update — 2026-12-17 (d): section spacing
+- Rajeev found the gaps between sections too large. Cause: `.section` padded top and bottom with clamp(5rem, 12vw, 10rem), so sections were up to 320 px apart on desktop (160 px mobile), and other pages mixed `pb-24`/`pb-32`.
+- One rhythm now: `.section` = clamp(3rem, 5.5vw, 5rem) each side; new `.section-end` (last block before footer or a `.section`) and `.section-stack` (two-step gap) in `globals.css`. Applied on About, Work, Blog, Contact; Tools no longer drops its top padding.
+- Measured (visible ink to ink): homepage and About sections 158 px apart at 1440 px, 96 px at 390 px; 79/48 px before the footer on every page (was 320/160 and 80–320 mixed).
+- tsc ✅ · eslint ✅ · build ✅ · checked visually desktop + mobile.

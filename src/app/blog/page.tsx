@@ -30,7 +30,7 @@ export default function BlogPage() {
         intro="Practical writing on SEO, cybersecurity and AI: what I'm learning, testing and applying."
         crumbs={crumbs}
       />
-      <section aria-label="Articles" className="container-site pb-32">
+      <section aria-label="Articles" className="container-site section-end">
         {articles.length > 0 ? (
           <BlogList
             categories={categories}

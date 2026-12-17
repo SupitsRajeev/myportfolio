@@ -85,7 +85,7 @@ export default function AboutPage() {
         crumbs={crumbs}
       />
 
-      <Reveal as="section" aria-labelledby="journey-title" className="container-site pb-24">
+      <Reveal as="section" aria-labelledby="journey-title" className="container-site section-stack">
         <SectionHeader index={1} eyebrow="Journey" id="journey-title" title="How I got here." />
         <div className="mt-12 grid gap-8 md:grid-cols-12">
           <div className="prose-site md:col-span-7 md:col-start-4">
@@ -128,7 +128,7 @@ export default function AboutPage() {
         </div>
       </Reveal>
 
-      <Reveal as="section" aria-labelledby="principles-title" className="container-site pb-24">
+      <Reveal as="section" aria-labelledby="principles-title" className="container-site section-stack">
         <SectionHeader index={2} eyebrow="Philosophy" id="principles-title" title="How I work." />
         <ol className="mt-12 grid border-t border-l border-line sm:grid-cols-2">
           {principles.map((p, i) => (
@@ -141,7 +141,7 @@ export default function AboutPage() {
         </ol>
       </Reveal>
 
-      <Reveal as="section" aria-labelledby="education-title" className="container-site pb-24">
+      <Reveal as="section" aria-labelledby="education-title" className="container-site section-end">
         <SectionHeader index={3} eyebrow="Learning" id="education-title" title="Education & interests." />
         <div className="mt-12 grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5 md:col-start-4" data-reveal>

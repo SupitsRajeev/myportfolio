@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 export function Tools({ index = 2 }: { index?: number }) {
   const groups = getToolGroups();
   return (
-    <Reveal as="section" id="tools" aria-labelledby="tools-title" className="section container-site pt-0!">
+    <Reveal as="section" id="tools" aria-labelledby="tools-title" className="section container-site">
       <SectionHeader index={index} eyebrow="Toolkit" id="tools-title" title="The tools behind the work." />
       <div className="mt-16 grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((g) => (

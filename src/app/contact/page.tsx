@@ -32,7 +32,7 @@ export default function ContactPage() {
         intro="Roles, projects, collaborations or a question about SEO? Send a note and I'll reply as soon as I can."
         crumbs={crumbs}
       />
-      <section aria-label="Contact options" className="container-site grid gap-16 border-t border-line pt-12 pb-32 md:grid-cols-12">
+      <section aria-label="Contact options" className="container-site grid gap-16 border-t border-line pt-12 section-end md:grid-cols-12">
         <div className="md:col-span-7">
           {formEnabled && <ContactForm />}
           {!formEnabled && !hasDirect && (

@@ -154,8 +154,18 @@
     line-height: 1.4;
   }
 
+  /* Vertical rhythm: one step = clamp(3rem, 5.5vw, 5rem). Consecutive
+     sections are two steps apart (about 160px desktop, 96px mobile). */
   .section {
-    padding-block: clamp(5rem, 12vw, 10rem);
+    padding-block: clamp(3rem, 5.5vw, 5rem);
+  }
+  /* Last block before the footer, or before a .section (which adds its own top step). */
+  .section-end {
+    padding-bottom: clamp(3rem, 5.5vw, 5rem);
+  }
+  /* Stacked blocks with no top padding of their own: the full two-step gap. */
+  .section-stack {
+    padding-bottom: clamp(6rem, 11vw, 10rem);
   }
 
   .hairline {
