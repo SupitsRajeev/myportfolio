@@ -26,7 +26,7 @@ export function ArticleRow({ article, headingLevel = 2 }: { article: Article; he
       </div>
       <div className="hidden justify-end md:col-span-2 md:flex">
         {article.image ? (
-          <Image src={article.image.src} alt="" width={160} height={120} className="h-24 w-32 object-cover" />
+          <Image src={article.image.src} alt="" width={192} height={108} sizes="192px" className="h-auto w-full max-w-48 self-start border border-line" />
         ) : (
           <ArrowUpRight aria-hidden className="size-6 text-subtle transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent" />
         )}

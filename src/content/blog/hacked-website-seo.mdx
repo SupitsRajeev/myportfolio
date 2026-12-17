@@ -22,6 +22,14 @@ Thousands of auto-generated pages appear on the domain, often in another languag
 
 The site shows one version to search engine crawlers and another to people. Googlebot sees spam while the owner, browsing normally, sees nothing wrong. [Cloaking](https://developers.google.com/search/docs/essentials/spam-policies#cloaking) is a spam-policy violation in its own right, and the [cloaked keywords hack](https://web.dev/articles/fix-the-cloaked-keywords-hack) uses it to hide injected pages.
 
+<Figure
+  src="/images/blog/hacked-website-seo/cloaking-diagram-googlebot-vs-visitor.webp"
+  alt="Diagram of cloaking: a hacked server checks the user-agent, IP and referrer of each request, serves Googlebot a spam page full of injected keywords and links, and serves the site owner the normal page."
+  width={1600}
+  height={900}
+  caption="Cloaking: the same URL returns spam to Googlebot and the normal page to everyone else."
+/>
+
 ### Conditional redirects
 
 Visitors who click through from a search result are redirected elsewhere. Typing the URL directly works fine, so the problem is easy to dismiss. Google calls these [sneaky redirects](https://developers.google.com/search/docs/essentials/spam-policies#sneaky-redirects).
@@ -50,6 +58,14 @@ Google's own checklist, [how do I know if my site was hacked?](https://web.dev/a
 3. **Clean thoroughly.** Restore from a known-good backup where possible, and check files, the database and `.htaccess` or server configs for injected code.
 4. **Remove the spam from search.** Return `404` or `410` for spam URLs, and update your sitemaps.
 5. **Request a review.** Once the site is clean, use the [Security issues report](https://support.google.com/webmasters/answer/9044101) in Search Console to ask Google to review it.
+
+<Figure
+  src="/images/blog/hacked-website-seo/hacked-website-recovery-steps.webp"
+  alt="The five steps to recover a hacked website, in order: contain, find the entry point, clean, remove spam from search, and request a review in Search Console. Step two, finding the entry point, is highlighted."
+  width={1600}
+  height={900}
+  caption="The recovery steps in order. Skipping step 02 is the most common reason sites get re-infected."
+/>
 
 ## How to prevent another hack
 

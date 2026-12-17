@@ -133,3 +133,10 @@ Positioning stays **SEO-first plus cybersecurity** (Rajeev's choice). Cyber is p
 - Internal links: articles link to each other and to `/#security`; new homepage **§08 Journal** section (`LatestArticles.tsx`, Contact becomes §09); the Security section intro links the hacked-site article; the About bio links the journal and both articles. Journal page retitled "SEO, Cybersecurity & AI Articles".
 - Breadcrumbs (already on every inner page, visible + BreadcrumbList) now show the short article name.
 - **Tests:** tsc ✅ · eslint ✅ · production build ✅ · sitemap lists 7 URLs · titles/descriptions/OG tags/robots checked in served HTML · JSON-LD parses (BreadcrumbList, BlogPosting, FAQPage, Person, WebSite) · OG images 200 · axe 0 violations on both articles, home (dark + light), about, blog · FAQ and Journal sections checked visually in both themes.
+
+## Update — 2026-12-17 (b): article images
+- 6 original diagrams/illustrations (no stock, no fake screenshots; examples use example.com and a fictional "Example Treks"), drawn in the site's style and fonts, 1600×900 WebP, metadata-free, 38–58 KB each, in `public/images/blog/<slug>/` with descriptive file names. Generator script kept outside the repo.
+- Each article: a featured image under the hero (`next/image`, `priority` → preload, explicit width/height, responsive `sizes`, caption) plus 2 in-body `<Figure>` images (MDX component in `src/mdx-components.tsx`: `<figure>`/`<figcaption>`, lazy-loaded, descriptive alt). Served as AVIF/WebP by next/image.
+- BlogPosting `image` is now an ImageObject (url, width, height, caption). Journal list rows show the featured image as a thumbnail (decorative, `alt=""`, since the title is the link). The social share card is still the generated title card.
+- Reading time ignores `<Figure>` markup.
+- **Tests:** tsc ✅ · eslint ✅ · build ✅ · img attributes checked in served HTML · featured image preloaded · axe 0 violations (both articles, blog list; dark + light) · no overflow at 390 px · visual check desktop + mobile.

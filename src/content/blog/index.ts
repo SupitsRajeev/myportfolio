@@ -20,6 +20,13 @@ const registry: ArticleMeta[] = [
     category: "Cybersecurity",
     publishedAt: "2026-12-17",
     tags: ["Cybersecurity", "Technical SEO", "Website Security", "Google Search Console"],
+    image: {
+      src: "/images/blog/hacked-website-seo/hacked-website-spam-pages-in-search.webp",
+      alt: "Illustration of a site: search for a hacked website, where injected spam pages for cheap designer bags, replica watches and pills appear between the site's real pages, next to a Search Console chart showing a sudden spike in indexed pages.",
+      width: 1600,
+      height: 900,
+      caption: "Illustration: injected spam pages show up in search while the homepage looks normal.",
+    },
     faqs: [
       {
         question: "How do I know if my website has been hacked?",
@@ -58,6 +65,13 @@ const registry: ArticleMeta[] = [
     category: "Artificial Intelligence",
     publishedAt: "2026-12-17",
     tags: ["AI", "Content Strategy", "E-E-A-T", "AI Hallucination"],
+    image: {
+      src: "/images/blog/ai-hallucination-seo-content/ai-draft-with-unverified-claim.webp",
+      alt: "Illustration of fact-checking an AI-written trekking agency page: two sentences are marked as well documented, an invented founding year and customer count is flagged as having no source, and a permit price is flagged to verify before publishing.",
+      width: 1600,
+      height: 900,
+      caption: "Fictional example: every sentence sounds equally confident. Only checking tells them apart.",
+    },
     faqs: [
       {
         question: "What is AI hallucination?",
@@ -96,7 +110,8 @@ function analyse(slug: string): Pick<Article, "readingMinutes" | "toc"> {
   const prose = raw
     .replace(/^import .*$/gm, "")
     .replace(/^export [\s\S]*?^}$/gm, "")
-    .replace(/```[\s\S]*?```/g, " ");
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/<Figure[\s\S]*?\/>/g, " ");
   const words = prose.split(/\s+/).filter(Boolean).length;
   const toc = [...raw.matchAll(/^(#{2,3})\s+(.+)$/gm)].map((m) => {
     const text = m[2].replace(/[*_`]/g, "").trim();

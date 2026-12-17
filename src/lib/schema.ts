@@ -99,7 +99,15 @@ export function articleSchema(article: Article) {
     articleSection: article.category,
     timeRequired: `PT${article.readingMinutes}M`,
     ...(article.tags?.length ? { keywords: article.tags.join(", ") } : {}),
-    image: article.image ? absoluteUrl(article.image.src) : `${url}/opengraph-image`,
+    image: article.image
+      ? {
+          "@type": "ImageObject",
+          url: absoluteUrl(article.image.src),
+          width: article.image.width,
+          height: article.image.height,
+          caption: article.image.caption ?? article.image.alt,
+        }
+      : `${url}/opengraph-image`,
     isPartOf: { "@id": websiteId },
   };
 }

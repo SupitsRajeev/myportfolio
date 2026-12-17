@@ -20,6 +20,14 @@ The [research literature](https://arxiv.org/abs/2311.05232) separates hallucinat
 1. **Factuality errors.** The output contradicts facts about the world, such as a wrong founding year or an invented statistic.
 2. **Faithfulness errors.** The output drifts from the brief or source material it was given. For example, a summary adds a claim the source never made.
 
+<Figure
+  src="/images/blog/ai-hallucination-seo-content/factuality-vs-faithfulness-errors.webp"
+  alt="Diagram comparing the two types of AI hallucination. A factuality error contradicts the real world, such as a wrong founding year. A faithfulness error drifts from the brief or source, such as claiming a report recommends something it never says."
+  width={1600}
+  height={900}
+  caption="Factuality errors are checked against the world; faithfulness errors against your own source."
+/>
+
 For content teams, the second type is easy to miss. You gave the model the right source, so you assume the output follows it.
 
 ## How researchers detect hallucinations
@@ -27,6 +35,14 @@ For content teams, the second type is easy to miss. You gave the model the right
 ### Ask more than once
 
 Methods like **[SelfCheckGPT](https://arxiv.org/abs/2303.08896)** (Manakul et al., EMNLP 2023) sample several answers to the same question. If the model knows something, the answers agree. If it is guessing, they scatter. **[Semantic entropy](https://www.nature.com/articles/s41586-024-07421-0)** (Farquhar et al., *Nature*, 2024) refines this by comparing what the answers *mean* rather than how they are worded.
+
+<Figure
+  src="/images/blog/ai-hallucination-seo-content/selfcheck-consistency-sampling.webp"
+  alt="Diagram of consistency sampling. Asked the capital of Nepal three times, a model answers Kathmandu each time, so the answer is likely reliable. Asked when a fictional company was founded, it gives three different years, which is a warning sign."
+  width={1600}
+  height={900}
+  caption="The idea behind SelfCheckGPT: consistent answers suggest knowledge, scattered answers suggest guessing."
+/>
 
 ### Make the model check itself
 

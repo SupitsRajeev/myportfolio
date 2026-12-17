@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleFaq } from "@/components/blog/ArticleFaq";
@@ -59,6 +60,21 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
           {article.draft && <DraftBadge />}
         </p>
       </PageHero>
+
+      {article.image && (
+        <figure className="container-site pb-12 md:pb-16">
+          <Image
+            src={article.image.src}
+            alt={article.image.alt}
+            width={article.image.width}
+            height={article.image.height}
+            sizes="(min-width: 1440px) 1376px, calc(100vw - 3rem)"
+            priority
+            className="h-auto w-full border border-line"
+          />
+          {article.image.caption && <figcaption className="mt-3 text-sm text-subtle">{article.image.caption}</figcaption>}
+        </figure>
+      )}
 
       <div className="container-site grid gap-12 border-t border-line pt-12 pb-24 lg:grid-cols-12">
         {article.toc.length > 0 && (
