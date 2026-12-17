@@ -385,3 +385,69 @@
   60% { opacity: 0; }
   100% { top: 0%; opacity: 0; }
 }
+
+/* ── Footer sunflower (Sunflower.tsx) ────────────────────────────────────
+   Static by default (the finished flower); every animation lives in the
+   no-preference block, so reduced motion simply shows the end state.     */
+.sf-card {
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    linear-gradient(135deg, #ffd54a, #e88a0a 45%, var(--color-accent-fill)) border-box;
+}
+.sf-head,
+.sf-petal-grow {
+  transform-box: view-box;
+  transform-origin: 0 0; /* the flower's centre */
+}
+.sf-glow { opacity: 0; transition: opacity 0.5s; }
+.sf-droop { transform: rotate(28deg) translate(4px, 10px) scale(0.92); filter: saturate(0.55) brightness(0.9); }
+.sf-gold {
+  /* large script text: ≥ 3:1 against the card in both themes */
+  background: linear-gradient(100deg, #e08a00 0%, #fcc419 30%, #fff3a3 45%, #fcc419 60%, #e08a00 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="light"] .sf-gold {
+  background-image: linear-gradient(100deg, #7a3f00 0%, #a35a00 30%, #c27400 45%, #a35a00 60%, #7a3f00 100%);
+}
+.sf-fall { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sf-trigger > svg { animation: sf-sway 5s ease-in-out infinite; transform-origin: 50% 85%; }
+  .sf-trigger .sf-head { transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .sf-trigger:hover .sf-head,
+  .sf-trigger:focus-visible .sf-head { transform: rotate(40deg) scale(1.1); }
+  .sf-trigger:hover .sf-glow,
+  .sf-trigger:focus-visible .sf-glow { opacity: 1; }
+  .sf-bob { animation: sf-bob 3s ease-in-out infinite; }
+  .sf-droop { transition: transform 0.9s cubic-bezier(0.34, 1.4, 0.64, 1), filter 0.9s; }
+
+  .sf-head-rise { animation: sf-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both; }
+  .sf-stem { stroke-dasharray: 1; animation: sf-draw 0.8s ease-out 0.05s both; }
+  .sf-leaf { transform-box: fill-box; animation: sf-leaf 0.6s cubic-bezier(0.34, 1.5, 0.64, 1) both; }
+  .sf-leaf-l { transform-origin: 100% 100%; animation-delay: 0.45s; }
+  .sf-leaf-r { transform-origin: 0% 100%; animation-delay: 0.6s; }
+  .sf-petal-grow { animation: sf-petal 0.7s cubic-bezier(0.34, 1.45, 0.64, 1) var(--d) both; }
+  .sf-seed-grow { animation: sf-fade 0.35s ease-out var(--d) both; }
+  .sf-note { animation: sf-note 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--d) both; }
+  .sf-gold { animation: sf-note 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--d) both, sf-shimmer 4s linear calc(var(--d) + 0.7s) infinite; }
+  .sf-underline { stroke-dasharray: 1; animation: sf-draw 0.9s ease-in-out 3.7s both; }
+  .sf-fall { display: block; animation: sf-fall var(--fall) linear var(--d) infinite both; }
+}
+
+@keyframes sf-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes sf-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
+@keyframes sf-rise { from { opacity: 0; transform: translateY(70px) scale(0.2); } to { opacity: 1; transform: none; } }
+@keyframes sf-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sf-leaf { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes sf-petal { from { transform: scale(0) rotate(-25deg); } to { transform: scale(1) rotate(0); } }
+@keyframes sf-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sf-note { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes sf-shimmer { from { background-position: 0% 0; } to { background-position: 250% 0; } }
+@keyframes sf-fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--sway), 430px) rotate(540deg); }
+}
