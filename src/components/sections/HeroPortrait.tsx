@@ -1,38 +1,25 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import { Gamepad2, MountainSnow, Tv } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * Hero portrait in a clean arched frame: a lime duotone of the photo
+ * Hero portrait: a plain rectangular lime duotone of the photo
  * (pre-rendered per theme, shadows→bg tone, highlights→lime), with
- * - a tiny original spider hanging from the arch's keystone on a silk thread,
+ * - a tiny original spider hanging from the photo's top edge on a silk thread,
  *   bobbing and swaying (an ordinary spider, not any character),
  * - click/tap the photo: a swarm of spiders crawls in from the edges and
  *   wanders all over it (the hanging one joins and returns); each click adds
  *   another wave, up to three at once,
- * - a 3D tilt + light glare that follow the cursor,
- * - a slow scan line sweeping the photo,
- * - hobby chips underneath.
+ * - a 3D tilt + light glare that follow the cursor.
  * Motion only runs with prefers-reduced-motion: no-preference; tilt only for mouse.
  */
 
 // SVG overlay is 1.2× the photo (10% margin each side) → 120 × 160 units; photo at (10,13.3)–(110,146.7).
-const R = 56; // outline arch radius (6 units outside the photo)
 const CX = 60;
-const CY = 13.33 + 50; // centre of the photo's semicircular top
-const BOTTOM = 150;
-const OUTLINE = `M ${CX - R},${BOTTOM} L ${CX - R},${CY} A ${R},${R} 0 0,1 ${CX + R},${CY} L ${CX + R},${BOTTOM}`;
-const ANCHOR_Y = CY - R; // keystone at the top of the outline
-const HANG = 30; // resting thread length
-
-const hobbies = [
-  { label: "Trekking", Icon: MountainSnow },
-  { label: "Anime", Icon: Tv },
-  { label: "Gaming", Icon: Gamepad2 },
-];
+const ANCHOR_Y = 13.33; // thread hangs from the photo's top edge
+const HANG = 24; // resting thread length
 
 /** Original little spider, ~7 units wide, centred on (0,0), hanging from its top. */
 function Spider({ motion, speed = 1 }: { motion: boolean; speed?: number }) {
@@ -81,7 +68,7 @@ function Spider({ motion, speed = 1 }: { motion: boolean; speed?: number }) {
    Each click releases a wave of spiders that crawl in from the photo's edge,
    wander across it on smooth random paths and leave again. SVG units.      */
 const REST_Y = ANCHOR_Y + HANG + 1; // where the hanging spider rests
-const PHOTO = { left: 10, right: 110, top: 13.33, bottom: 146.67, r: 50 };
+const PHOTO = { left: 10, right: 110, top: 13.33, bottom: 146.67 };
 const SPEED = 30; // SVG units per second
 const clampDur = (d: number) => Math.min(8, Math.max(4, d)); // seconds per spider
 const PER_WAVE = 24;
@@ -95,24 +82,18 @@ const rand = (a: number, b: number) => a + Math.random() * (b - a);
 // Spread the swarm's entrances over ~2.5 s so it streams in rather than popping.
 const ENTRY_SPREAD = 2.5;
 
-/** Top of the arched photo at x (semicircle over the rectangle). */
-const archTop = (x: number) => CY - Math.sqrt(Math.max(0, PHOTO.r ** 2 - (x - CX) ** 2));
-
 /** A random point inside the photo, `pad` units in from the edge. */
 function inside(pad = 6): Pt {
   const x = rand(PHOTO.left + pad, PHOTO.right - pad);
-  return [x, rand(archTop(x) + pad, PHOTO.bottom - pad)];
+  return [x, rand(PHOTO.top + pad, PHOTO.bottom - pad)];
 }
 
-/** A random point on the photo's edge (arch or sides or bottom), just inside it. */
+/** A random point on the photo's edge (top, sides or bottom), just inside it. */
 function onEdge(): Pt {
   const side = Math.floor(rand(0, 4));
-  if (side === 0) {
-    const a = rand(Math.PI * 1.05, Math.PI * 1.95); // along the arch
-    return [CX + (PHOTO.r - 1.5) * Math.cos(a), CY + (PHOTO.r - 1.5) * Math.sin(a)];
-  }
-  if (side === 1) return [PHOTO.left + 1.5, rand(CY, PHOTO.bottom - 2)];
-  if (side === 2) return [PHOTO.right - 1.5, rand(CY, PHOTO.bottom - 2)];
+  if (side === 0) return [rand(PHOTO.left + 4, PHOTO.right - 4), PHOTO.top + 1.5];
+  if (side === 1) return [PHOTO.left + 1.5, rand(PHOTO.top + 2, PHOTO.bottom - 2)];
+  if (side === 2) return [PHOTO.right - 1.5, rand(PHOTO.top + 2, PHOTO.bottom - 2)];
   return [rand(PHOTO.left + 4, PHOTO.right - 4), PHOTO.bottom - 1.5];
 }
 
@@ -180,12 +161,10 @@ export function HeroPortrait({
   src,
   lightSrc,
   alt,
-  caption,
 }: {
   src: StaticImageData;
   lightSrc: StaticImageData;
   alt: string;
-  caption: React.ReactNode;
 }) {
   const root = useRef<HTMLElement>(null);
   const [motion, setMotion] = useState(false);
@@ -233,8 +212,8 @@ export function HeroPortrait({
   return (
     <figure ref={root} onPointerMove={onMove} onPointerLeave={onLeave} className="group/portrait [perspective:900px]">
       <div className="relative transition-transform duration-500 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] [transform-style:preserve-3d]">
-        {/* Arched photo */}
-        <div className="relative aspect-[3/4] overflow-hidden rounded-t-full [transform:translateZ(0)]">
+        {/* Photo */}
+        <div className="relative aspect-[3/4] overflow-hidden rounded-sm [transform:translateZ(0)]">
           {/* One file per theme; CSS shows the matching one. Both lazy + high priority,
               so the hidden theme's file is never downloaded (a preload would fetch it). */}
           {[
@@ -258,13 +237,6 @@ export function HeroPortrait({
           ))}
           <span
             aria-hidden
-            className={cn(
-              "pointer-events-none absolute inset-x-0 top-0 h-px bg-accent/80 shadow-[0_0_12px_2px_var(--color-accent)] mix-blend-screen",
-              motion ? "animate-[portrait-scan_7s_ease-in-out_infinite]" : "hidden",
-            )}
-          />
-          <span
-            aria-hidden
             className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/portrait:opacity-100"
             style={{
               background: "radial-gradient(circle at var(--gx,50%) var(--gy,30%), rgb(255 255 255 / 0.22), transparent 50%)",
@@ -275,12 +247,12 @@ export function HeroPortrait({
               type="button"
               onClick={release}
               aria-label="Release a swarm of spiders across the photo"
-              className="absolute inset-0 z-[5] cursor-pointer rounded-t-full outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset "
+              className="absolute inset-0 z-[5] cursor-pointer rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset "
             />
           )}
         </div>
 
-        {/* Outline, keystone and hanging spider (above the photo) */}
+        {/* Hanging spider and swarm (above the photo) */}
         <svg
           aria-hidden
           viewBox="0 0 120 160"
@@ -298,9 +270,6 @@ export function HeroPortrait({
               </feMerge>
             </filter>
           </defs>
-          <path d={OUTLINE} fill="none" className="stroke-line-strong" strokeWidth="0.4" />
-          <path d={`M ${CX - R - 2.5},${BOTTOM} h 5 M ${CX + R - 2.5},${BOTTOM} h 5`} className="stroke-line-strong" strokeWidth="0.4" />
-          <rect x={CX - 1.6} y={ANCHOR_Y - 1.6} width="3.2" height="3.2" transform={`rotate(45 ${CX} ${ANCHOR_Y})`} className="fill-accent" />
 
           <g className={mainAway ? "invisible" : undefined}>
             {motion && (
@@ -344,20 +313,6 @@ export function HeroPortrait({
         </svg>
       </div>
 
-      <figcaption className="mt-[14%] flex flex-col items-center gap-3">
-        <span className="label flex justify-center gap-2 whitespace-nowrap text-subtle sm:gap-3">{caption}</span>
-        <ul aria-label="Hobbies" className="flex flex-wrap justify-center gap-1.5">
-          {hobbies.map(({ label, Icon }) => (
-            <li
-              key={label}
-              className="label inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-[0.625rem] text-muted transition-colors hover:border-accent hover:text-accent"
-            >
-              <Icon aria-hidden className="size-3" />
-              {label}
-            </li>
-          ))}
-        </ul>
-      </figcaption>
     </figure>
   );
 }

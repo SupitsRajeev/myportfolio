@@ -54,13 +54,6 @@ export function Hero() {
               src={portraitDark}
               lightSrc={portraitLight}
               alt="Rajeev Neupane standing on a rocky trail beneath snow-capped Himalayan peaks, toned in lime green"
-              caption={
-                <>
-                  <span>Himalaya, Nepal</span>
-                  <span aria-hidden>·</span>
-                  <span>RN</span>
-                </>
-              }
             />
           </div>
           <h1 id="hero-title" className="font-display font-medium md:col-span-8">
