@@ -2,7 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { Gamepad2, MountainSnow, Tv } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 /**
@@ -10,6 +10,8 @@ import { cn } from "@/lib/cn";
  * (pre-rendered per theme, shadows→bg tone, highlights→lime), with
  * - a tiny original spider hanging from the arch's keystone on a silk thread,
  *   bobbing and swaying (an ordinary spider, not any character),
+ * - click/tap the photo: the spider drops off its thread and four smaller ones
+ *   follow, running laps of the photo's edge in both directions,
  * - a 3D tilt + light glare that follow the cursor,
  * - a slow scan line sweeping the photo,
  * - hobby chips underneath.
@@ -32,10 +34,16 @@ const hobbies = [
 ];
 
 /** Original little spider, ~7 units wide, centred on (0,0), hanging from its top. */
-function Spider({ motion }: { motion: boolean }) {
+function Spider({ motion, speed = 1 }: { motion: boolean; speed?: number }) {
   const wiggle = (deg: number, dur: string) =>
     motion ? (
-      <animateTransform attributeName="transform" type="rotate" values={`0;${deg};0`} dur={dur} repeatCount="indefinite" />
+      <animateTransform
+        attributeName="transform"
+        type="rotate"
+        values={`0;${deg};0`}
+        dur={`${parseFloat(dur) / speed}s`}
+        repeatCount="indefinite"
+      />
     ) : null;
   const legs = (side: 1 | -1) => (
     <g stroke="currentColor" strokeWidth="0.45" strokeLinecap="round" strokeLinejoin="round" fill="none">
@@ -67,6 +75,56 @@ function Spider({ motion }: { motion: boolean }) {
   );
 }
 
+
+/* ── Spider walk (click/tap the photo) ─────────────────────────────────────
+   Walkers trace the photo's edge, 2 units inside it, in SVG units.        */
+const REST_Y = ANCHOR_Y + HANG + 1; // where the hanging spider rests
+const EDGE = { top: 15.33, right: 108, left: 12, bottom: 144.67, mid: CY, r: 48 };
+const LAP = {
+  cw: `A ${EDGE.r} ${EDGE.r} 0 0 1 ${EDGE.right} ${EDGE.mid} L ${EDGE.right} ${EDGE.bottom} L ${EDGE.left} ${EDGE.bottom} L ${EDGE.left} ${EDGE.mid} A ${EDGE.r} ${EDGE.r} 0 0 1 ${CX} ${EDGE.top}`,
+  ccw: `A ${EDGE.r} ${EDGE.r} 0 0 0 ${EDGE.left} ${EDGE.mid} L ${EDGE.left} ${EDGE.bottom} L ${EDGE.right} ${EDGE.bottom} L ${EDGE.right} ${EDGE.mid} A ${EDGE.r} ${EDGE.r} 0 0 0 ${CX} ${EDGE.top}`,
+};
+/** Drop off the thread, run a lap, then return to the thread (main) or vanish into the keystone. */
+const walkPath = (dir: "cw" | "ccw", home: boolean) =>
+  `M ${CX} ${REST_Y} L ${CX} ${EDGE.top} ${LAP[dir]} L ${CX} ${home ? REST_Y : ANCHOR_Y}`;
+
+const WALKERS = [
+  { dir: "cw", delay: 0, dur: 6.5, scale: 1, home: true },
+  { dir: "ccw", delay: 0.35, dur: 5.6, scale: 0.7, home: false },
+  { dir: "cw", delay: 0.8, dur: 6.2, scale: 0.6, home: false },
+  { dir: "ccw", delay: 1.2, dur: 7, scale: 0.75, home: false },
+  { dir: "cw", delay: 1.6, dur: 5.8, scale: 0.55, home: false },
+] as const;
+const WALK_MS = Math.max(...WALKERS.map((w) => w.delay + w.dur)) * 1000 + 150;
+
+function Walker({ dir, delay, dur, scale, home, halo }: (typeof WALKERS)[number] & { halo: string }) {
+  const motionRef = useRef<SVGAnimateMotionElement>(null);
+  const fadeRef = useRef<SVGAnimateElement>(null);
+  useEffect(() => {
+    // SMIL `begin` is relative to page load, so start explicitly once mounted.
+    motionRef.current?.beginElementAt(delay);
+    fadeRef.current?.beginElementAt(delay);
+  }, [delay]);
+  return (
+    <g opacity="0" filter={`url(#${halo})`}>
+      <animate
+        ref={fadeRef}
+        attributeName="opacity"
+        begin="indefinite"
+        dur={`${dur}s`}
+        values={home ? "1;1;1" : "0;1;1;0"}
+        keyTimes={home ? "0;0.5;1" : "0;0.04;0.94;1"}
+        fill="freeze"
+      />
+      <animateMotion ref={motionRef} begin="indefinite" dur={`${dur}s`} path={walkPath(dir, home)} rotate="auto" fill="freeze" />
+      {/* rotate so the head (−y) leads along the path (+x) */}
+      <g transform={`rotate(90) scale(${scale})`}>
+        <Spider motion speed={2.6} />
+      </g>
+    </g>
+  );
+}
+
 export function HeroPortrait({
   src,
   lightSrc,
@@ -80,6 +138,14 @@ export function HeroPortrait({
 }) {
   const root = useRef<HTMLElement>(null);
   const [motion, setMotion] = useState(false);
+  const [walking, setWalking] = useState(false);
+  const halo = `spider-halo-${useId().replace(/:/g, "")}`;
+
+  useEffect(() => {
+    if (!walking) return;
+    const t = window.setTimeout(() => setWalking(false), WALK_MS);
+    return () => window.clearTimeout(t);
+  }, [walking]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: no-preference)");
@@ -149,6 +215,15 @@ export function HeroPortrait({
               background: "radial-gradient(circle at var(--gx,50%) var(--gy,30%), rgb(255 255 255 / 0.22), transparent 50%)",
             }}
           />
+          {motion && (
+            <button
+              type="button"
+              onClick={() => setWalking(true)}
+              disabled={walking}
+              aria-label="Send the spiders on a walk around the photo"
+              className="absolute inset-0 z-[5] cursor-pointer rounded-t-full outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset disabled:cursor-default"
+            />
+          )}
         </div>
 
         {/* Outline, keystone and hanging spider (above the photo) */}
@@ -157,11 +232,23 @@ export function HeroPortrait({
           viewBox="0 0 120 160"
           className="pointer-events-none absolute -inset-[10%] z-10 size-[120%] overflow-visible"
         >
+          <defs>
+            {/* thin lime outline so dark spiders stay visible over the photo's dark areas */}
+            <filter id={halo} x="-50%" y="-50%" width="200%" height="200%">
+              <feMorphology in="SourceAlpha" operator="dilate" radius="0.18" result="grow" />
+              <feFlood style={{ floodColor: "var(--color-accent-fill)" }} result="lime" />
+              <feComposite in="lime" in2="grow" operator="in" result="edge" />
+              <feMerge>
+                <feMergeNode in="edge" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
           <path d={OUTLINE} fill="none" className="stroke-line-strong" strokeWidth="0.4" />
           <path d={`M ${CX - R - 2.5},${BOTTOM} h 5 M ${CX + R - 2.5},${BOTTOM} h 5`} className="stroke-line-strong" strokeWidth="0.4" />
           <rect x={CX - 1.6} y={ANCHOR_Y - 1.6} width="3.2" height="3.2" transform={`rotate(45 ${CX} ${ANCHOR_Y})`} className="fill-accent" />
 
-          <g>
+          <g className={walking ? "invisible" : undefined}>
             {motion && (
               <animateTransform
                 attributeName="transform"
@@ -190,9 +277,13 @@ export function HeroPortrait({
                   repeatCount="indefinite"
                 />
               )}
-              <Spider motion={motion} />
+              <g filter={`url(#${halo})`}>
+                <Spider motion={motion} />
+              </g>
             </g>
           </g>
+
+          {walking && WALKERS.map((w, i) => <Walker key={i} {...w} halo={halo} />)}
         </svg>
       </div>
 
