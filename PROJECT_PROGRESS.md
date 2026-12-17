@@ -86,7 +86,7 @@ Positioning stays **SEO-first plus cybersecurity** (Rajeev's choice). Cyber is p
 - Security headers moved to one shared constant (`src/lib/security-headers.ts`). The server sends exactly what the page shows. Added HSTS and COOP.
 - **Certifications** section on home (§07) and About (`src/data/certifications.ts`). It is hidden until real entries exist. Published certs feed Person `hasCredential` JSON-LD.
 - Nav gains "Security". Section numbering updated. The About and home copy mentions the cyber focus. Draft tools added: Kali, Nmap, Wireshark, Burp, Metasploit, plus an IT & Support group. TBC security and support responsibilities added to the roles.
-- Draft article: "When a hacked website stops ranking" (`src/content/blog/hacked-sites-and-seo.mdx`).
+- Draft article: "When a hacked website stops ranking" (now `src/content/blog/hacked-website-seo.mdx`).
 - LinkedIn not scraped (login wall and terms). Rajeev will paste the certifications.
 
 **Tests:** tsc ✅ · eslint ✅ · build ✅ · axe 0 violations (home dark + light, about, new article) · headers verified with `curl -I`.
@@ -123,3 +123,13 @@ Positioning stays **SEO-first plus cybersecurity** (Rajeev's choice). Cyber is p
 
 **Build status:** ✅ passing (2026-12-16)
 - 2026-12-16 (i): tool icons light up in their brand colour on hover (icon, faint tint, border). Brands too dark for the dark theme (Notion) fall back to the foreground colour. tsc ✅ eslint ✅, CSS and colour values checked in the served page.
+
+## Update — 2026-12-17: journal published, SEO, internal links, FAQs
+- Rajeev reviewed and approved both articles; both are now **published** (dated 2026-12-17). Draft banners removed. Removed the unverified "adapted from his MSc IT (Artificial Intelligence) paper" note; education is Networking & IT Security.
+- Keyword slugs: `/blog/hacked-website-seo`, `/blog/ai-hallucination-seo-content` (never live under the old slugs, so no redirects needed).
+- On-page SEO: separate `seoTitle` (`<title>`, keyword first, ≤ 62 chars with the suffix) and `shortTitle` (breadcrumb) per article. Descriptions ≤ 155 chars. Keyword-led H2s. Inline links to verified primary sources (Google spam policies, web.dev hacked-site guides, Search Console help, arXiv/Nature papers).
+- FAQ section per article (5 Q&As each, `src/components/blog/ArticleFaq.tsx`, native `<details>`) plus FAQPage JSON-LD built from the same registry text. Added "FAQs" to the TOC. Note: Google only shows FAQ rich results for well-known government/health sites, so this is about the content and semantics, not a rich-result guarantee.
+- Per-article share image (`src/app/blog/[slug]/opengraph-image.tsx`). BlogPosting now has `@id`, `url`, `inLanguage`, `timeRequired`, `image`.
+- Internal links: articles link to each other and to `/#security`; new homepage **§08 Journal** section (`LatestArticles.tsx`, Contact becomes §09); the Security section intro links the hacked-site article; the About bio links the journal and both articles. Journal page retitled "SEO, Cybersecurity & AI Articles".
+- Breadcrumbs (already on every inner page, visible + BreadcrumbList) now show the short article name.
+- **Tests:** tsc ✅ · eslint ✅ · production build ✅ · sitemap lists 7 URLs · titles/descriptions/OG tags/robots checked in served HTML · JSON-LD parses (BreadcrumbList, BlogPosting, FAQPage, Person, WebSite) · OG images 200 · axe 0 violations on both articles, home (dark + light), about, blog · FAQ and Journal sections checked visually in both themes.

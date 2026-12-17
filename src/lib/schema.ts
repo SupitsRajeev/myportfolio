@@ -83,19 +83,41 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
 }
 
 export function articleSchema(article: Article) {
+  const url = absoluteUrl(`/blog/${article.slug}`);
   return {
     "@type": "BlogPosting",
+    "@id": `${url}#article`,
     headline: article.title,
     description: article.description,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt ?? article.publishedAt,
     author: { "@id": personId },
     publisher: { "@id": personId },
-    mainEntityOfPage: absoluteUrl(`/blog/${article.slug}`),
+    mainEntityOfPage: url,
+    url,
+    inLanguage: "en",
     articleSection: article.category,
+    timeRequired: `PT${article.readingMinutes}M`,
     ...(article.tags?.length ? { keywords: article.tags.join(", ") } : {}),
-    ...(article.image ? { image: absoluteUrl(article.image.src) } : {}),
+    image: article.image ? absoluteUrl(article.image.src) : `${url}/opengraph-image`,
     isPartOf: { "@id": websiteId },
+  };
+}
+
+/** FAQPage for an article's visible FAQ section (question/answer text matches the page exactly). */
+export function faqSchema(article: Article) {
+  if (!article.faqs?.length) return null;
+  const url = absoluteUrl(`/blog/${article.slug}`);
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    url,
+    isPartOf: { "@id": websiteId },
+    mainEntity: article.faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 }
 
@@ -112,6 +134,6 @@ export function caseStudySchema(project: Project) {
   };
 }
 
-export function graph(...nodes: object[]) {
-  return { "@context": "https://schema.org", "@graph": nodes };
+export function graph(...nodes: (object | null)[]) {
+  return { "@context": "https://schema.org", "@graph": nodes.filter(Boolean) };
 }

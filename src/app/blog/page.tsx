@@ -8,9 +8,9 @@ import { breadcrumbSchema, graph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Journal: SEO, Analytics & AI Notes",
+  title: "Journal: SEO, Cybersecurity & AI Articles",
   description:
-    "Articles by Rajeev Neupane on SEO, technical SEO, organic growth, analytics, cybersecurity, web development and AI.",
+    "Articles by Rajeev Neupane on SEO, technical SEO, website security and AI in content: practical notes from where search meets cybersecurity.",
   path: "/blog",
 });
 
@@ -27,7 +27,7 @@ export default function BlogPage() {
       <PageHero
         eyebrow="Journal"
         title="Notes on search, data and the web."
-        intro="Practical writing on SEO, analytics and the technology around them: what I'm learning, testing and applying."
+        intro="Practical writing on SEO, cybersecurity and AI: what I'm learning, testing and applying."
         crumbs={crumbs}
       />
       <section aria-label="Articles" className="container-site pb-32">

@@ -11,24 +11,80 @@ import type { Article, ArticleMeta } from "@/types/content";
  */
 const registry: ArticleMeta[] = [
   {
-    slug: "hacked-sites-and-seo",
-    draft: true,
-    title: "When a hacked website stops ranking: security issues every SEO should recognise",
+    slug: "hacked-website-seo",
+    title: "When a hacked website stops ranking: the security issues every SEO should recognise",
+    seoTitle: "Hacked Website SEO: Signs, Fixes & Prevention",
+    shortTitle: "Hacked website SEO",
     description:
-      "Spam injection, cloaked pages and malicious redirects are security incidents that show up first as SEO problems. How to spot them, respond, and prevent the next one.",
+      "A hacked website often shows up first as an SEO problem. Learn the warning signs in Search Console, how to clean up, and how to stop it happening again.",
     category: "Cybersecurity",
-    publishedAt: "2026-12-15",
-    tags: ["Cybersecurity", "Technical SEO", "Website Security"],
+    publishedAt: "2026-12-17",
+    tags: ["Cybersecurity", "Technical SEO", "Website Security", "Google Search Console"],
+    faqs: [
+      {
+        question: "How do I know if my website has been hacked?",
+        answer:
+          "Look for a sudden jump in indexed pages, unfamiliar URLs or foreign-language titles in a site: search, queries you never targeted in Search Console, a Security issues notice, or a browser warning screen. Many hacks are invisible on the homepage, so check search data, not just the site itself.",
+      },
+      {
+        question: "Can a hacked website lose its Google rankings?",
+        answer:
+          "Yes. Spam pages, cloaking and sneaky redirects break Google's spam policies, and sites flagged by Safe Browsing show visitors a full-page warning. Rankings, traffic and trust can all drop until the site is cleaned and reviewed.",
+      },
+      {
+        question: "What is the Japanese keyword hack?",
+        answer:
+          "It is a spam injection attack that creates thousands of auto-generated pages, often in Japanese, selling counterfeit goods on your domain. The pages usually are not linked from your navigation, so owners tend to discover them through Search Console or a site: search.",
+      },
+      {
+        question: "How long does it take to recover rankings after a hack?",
+        answer:
+          "There is no fixed timeline. Recovery starts once the site is fully cleaned, the entry point is closed, spam URLs return 404 or 410, and Google has reviewed the site through the Security issues report. Closing the original hole matters most, because re-infection restarts the process.",
+      },
+      {
+        question: "Should I remove hacked spam pages with a 404 or a 410?",
+        answer:
+          "Either works. Both tell search engines the page is gone. A 410 states the removal is permanent, which can make the intent clearer. Never redirect spam URLs to real pages.",
+      },
+    ],
   },
   {
-    slug: "llm-hallucination-for-seo-teams",
-    draft: true,
+    slug: "ai-hallucination-seo-content",
     title: "Why AI writing tools make things up, and what content teams should do about it",
+    seoTitle: "AI Hallucination: Fact-Checking SEO Content",
+    shortTitle: "AI hallucination",
     description:
-      "A practical look at LLM hallucination research: why fluent answers can be false, how researchers detect it, and the checks content and SEO teams should build in.",
+      "Why AI writing tools state false facts with confidence, what research says about detecting it, and a fact-check checklist for SEO and content teams.",
     category: "Artificial Intelligence",
-    publishedAt: "2026-12-15",
-    tags: ["AI", "Content Strategy", "E-E-A-T"],
+    publishedAt: "2026-12-17",
+    tags: ["AI", "Content Strategy", "E-E-A-T", "AI Hallucination"],
+    faqs: [
+      {
+        question: "What is AI hallucination?",
+        answer:
+          "AI hallucination is output from a language model that reads fluently and sounds believable but is false, unsupported, or contradicts the source material it was given.",
+      },
+      {
+        question: "Why do AI writing tools make things up?",
+        answer:
+          "Language models are trained to predict plausible text, not to check facts. Research shows that even a well-calibrated model will hallucinate some facts, especially rare, long-tail ones such as local details, niche products, prices, dates and names.",
+      },
+      {
+        question: "Does AI-generated content hurt SEO?",
+        answer:
+          "Using AI is not the problem. Publishing content that is inaccurate or unhelpful is. Google's guidance focuses on helpful, reliable, people-first content, and a single invented statistic undermines the trust that content depends on.",
+      },
+      {
+        question: "How can content teams check AI content for hallucinations?",
+        answer:
+          "Verify every number, date, price and quote against a primary source, treat local and niche facts as high-risk, re-read the source behind any summary, confirm that citations exist and say what is claimed, and regenerate uncertain answers to see whether they stay consistent.",
+      },
+      {
+        question: "Do bigger AI models hallucinate less?",
+        answer:
+          "Not reliably. On the TruthfulQA benchmark, larger models were sometimes less truthful, because they were better at repeating common misconceptions. Model size does not replace human fact-checking.",
+      },
+    ],
   },
 ];
 
@@ -49,4 +105,14 @@ function analyse(slug: string): Pick<Article, "readingMinutes" | "toc"> {
   return { readingMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)), toc };
 }
 
-export const articles: Article[] = registry.map((meta) => ({ ...meta, ...analyse(meta.slug) }));
+/** Anchor id of the FAQ section rendered by the article page. */
+export const FAQ_ID = "faq";
+
+export const articles: Article[] = registry.map((meta) => {
+  const { readingMinutes, toc } = analyse(meta.slug);
+  return {
+    ...meta,
+    readingMinutes,
+    toc: meta.faqs?.length ? [...toc, { id: FAQ_ID, text: "FAQs", level: 2 as const }] : toc,
+  };
+});

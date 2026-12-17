@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArticleFaq } from "@/components/blog/ArticleFaq";
 import { ArticleRow } from "@/components/blog/ArticleRow";
 import { DraftBadge } from "@/components/ui/DraftBadge";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
 import { site } from "@/data/site";
+import { FAQ_ID } from "@/content/blog";
 import { getArticle, getArticles, getRelatedArticles } from "@/lib/content";
 import { formatDate } from "@/lib/format";
-import { articleSchema, breadcrumbSchema, graph } from "@/lib/schema";
+import { articleSchema, breadcrumbSchema, faqSchema, graph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -22,9 +24,11 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const article = getArticle(slug);
   if (!article) return {};
   return pageMetadata({
-    title: article.title,
+    title: article.seoTitle ?? article.title,
+    socialTitle: article.title,
     description: article.description,
     path: `/blog/${slug}`,
+    image: { path: `/blog/${slug}/opengraph-image`, alt: article.title },
     type: "article",
     publishedTime: article.publishedAt,
     modifiedTime: article.updatedAt,
@@ -42,7 +46,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Journal", path: "/blog" },
-    { name: article.title, path: `/blog/${slug}` },
+    { name: article.shortTitle ?? article.title, path: `/blog/${slug}` },
   ];
 
   return (
@@ -73,8 +77,11 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
             </nav>
           </aside>
         )}
-        <div className="prose-site max-w-[68ch] lg:col-span-7 lg:col-start-5">
-          <Body />
+        <div className="max-w-[68ch] lg:col-span-7 lg:col-start-5">
+          <div className="prose-site">
+            <Body />
+          </div>
+          {article.faqs && article.faqs.length > 0 && <ArticleFaq id={FAQ_ID} faqs={article.faqs} />}
         </div>
       </div>
 
@@ -106,7 +113,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
         </section>
       )}
 
-      <JsonLd data={graph(breadcrumbSchema(crumbs), articleSchema(article))} />
+      <JsonLd data={graph(breadcrumbSchema(crumbs), articleSchema(article), faqSchema(article))} />
     </article>
   );
 }

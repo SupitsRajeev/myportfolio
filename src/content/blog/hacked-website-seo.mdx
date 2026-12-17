@@ -1,0 +1,63 @@
+Most website owners don't notice a hack. Nothing looks broken on the homepage. What they notice weeks later is the symptom: organic traffic falls, strange pages appear in search results, or Chrome shows visitors a red warning screen.
+
+That is why a hacked website is often discovered by an SEO first. If you work in search, you are often the first line of detection. This guide covers the hacks that show up as SEO problems, the warning signs to watch for, and how to recover and prevent the next one.
+
+## Why attackers target sites that rank
+
+A compromised site with good search visibility is valuable. Attackers use it to:
+
+- **Publish spam pages** that borrow the site's authority to rank for pharmaceuticals, gambling or counterfeit goods.
+- **Redirect visitors** to scams or malware, often only for visitors arriving from search, so the owner never sees it.
+- **Inject hidden links** that pass ranking signals to other sites.
+
+The owner's brand pays for all of it, in lost rankings, browser warnings and lost trust. Google lists [hacked content](https://developers.google.com/search/docs/essentials/spam-policies#hacked-content) in its spam policies, so the site can be treated as spam even though the owner did nothing wrong.
+
+## Common hacks that show up as SEO problems
+
+### Spam injection and keyword hacks
+
+Thousands of auto-generated pages appear on the domain, often in another language. The [Japanese keyword hack](https://web.dev/articles/fix-the-japanese-keyword-hack) is a well-known example, alongside the [gibberish hack](https://web.dev/articles/fix-the-gibberish-hack). These pages are usually invisible from the site's own navigation.
+
+### Cloaking
+
+The site shows one version to search engine crawlers and another to people. Googlebot sees spam while the owner, browsing normally, sees nothing wrong. [Cloaking](https://developers.google.com/search/docs/essentials/spam-policies#cloaking) is a spam-policy violation in its own right, and the [cloaked keywords hack](https://web.dev/articles/fix-the-cloaked-keywords-hack) uses it to hide injected pages.
+
+### Conditional redirects
+
+Visitors who click through from a search result are redirected elsewhere. Typing the URL directly works fine, so the problem is easy to dismiss. Google calls these [sneaky redirects](https://developers.google.com/search/docs/essentials/spam-policies#sneaky-redirects).
+
+### Malware and phishing pages
+
+Browsers check sites against Google Safe Browsing. Once a site is flagged, visitors see a full-page warning and search traffic drops sharply. You can check any domain's status in the [Safe Browsing site status tool](https://transparencyreport.google.com/safe-browsing/search).
+
+## Signs your website has been hacked
+
+| Signal | Where you'll see it |
+|---|---|
+| A sudden jump in indexed pages | Search Console → Pages report |
+| Unfamiliar URLs or languages in results | A `site:yourdomain.com` search |
+| Queries you've never targeted | Search Console → Performance |
+| A "Security issues" or "Manual actions" notice | Search Console |
+| New owners or sitemaps you didn't add | Search Console settings |
+| Spikes in outbound links or new admin users | CMS and server logs |
+
+Google's own checklist, [how do I know if my site was hacked?](https://web.dev/articles/how-do-i-know-if-my-site-was-hacked), covers more checks.
+
+## How to recover a hacked website
+
+1. **Confirm and contain.** Put the site in maintenance mode if needed, change all passwords, and revoke unknown users and API keys.
+2. **Find the entry point.** Outdated plugins, themes and weak or reused credentials are the usual suspects (see the [top ways sites get hacked by spammers](https://web.dev/articles/top-ways-sites-get-hacked-by-spammers)). Cleaning without closing the hole means re-infection.
+3. **Clean thoroughly.** Restore from a known-good backup where possible, and check files, the database and `.htaccess` or server configs for injected code.
+4. **Remove the spam from search.** Return `404` or `410` for spam URLs, and update your sitemaps.
+5. **Request a review.** Once the site is clean, use the [Security issues report](https://support.google.com/webmasters/answer/9044101) in Search Console to ask Google to review it.
+
+## How to prevent another hack
+
+- Keep the CMS, plugins and themes updated, and remove what you don't use.
+- Use unique passwords and multi-factor authentication for every admin account.
+- Apply least privilege: not everyone needs administrator access.
+- Keep tested, off-site backups.
+- Serve everything over HTTPS and send sensible security headers. You can see [the headers this site sends](/#security) as an example.
+- Monitor Search Console. It is a free early-warning system.
+
+Security and SEO are often handled by different people. The sites that recover fastest are the ones where those people talk to each other. Trust takes a long time to build and very little to lose, whether the cause is a hack or, as I cover in [why AI writing tools make things up](/blog/ai-hallucination-seo-content), a single invented fact.

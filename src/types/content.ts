@@ -139,8 +139,16 @@ export interface Client extends Draftable {
 
 export interface ArticleMeta extends Draftable {
   slug: string;
+  /** On-page H1. Can be long and conversational. */
   title: string;
+  /** `<title>` tag text, keyword first; the layout appends " | Rajeev Neupane". Falls back to `title`. */
+  seoTitle?: string;
+  /** Short label for breadcrumbs and compact links. Falls back to `title`. */
+  shortTitle?: string;
+  /** Meta description, about 150 characters. Also the intro under the H1. */
   description: string;
+  /** Rendered as the article's FAQ section and as FAQPage JSON-LD (plain text, so both match). */
+  faqs?: { question: string; answer: string }[];
   category: string;
   publishedAt: ISODate;
   updatedAt?: ISODate;

@@ -7,6 +7,7 @@ import { Expertise } from "@/components/sections/Expertise";
 import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { Certifications } from "@/components/sections/Certifications";
 import { Hero } from "@/components/sections/Hero";
+import { LatestArticles } from "@/components/sections/LatestArticles";
 import { Security } from "@/components/sections/Security";
 import { Tools } from "@/components/sections/Tools";
 import { pageMetadata } from "@/lib/seo";
@@ -25,7 +26,8 @@ export default function HomePage() {
       <FeaturedProjects index={5} />
       <ExperienceTimeline index={6} />
       <Certifications index={7} />
-      <ContactCta index={8} />
+      <LatestArticles index={8} />
+      <ContactCta index={9} />
     </>
   );
 }

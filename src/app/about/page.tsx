@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Gamepad2, MountainSnow, Tv } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -101,6 +102,27 @@ export default function AboutPage() {
               Cybersecurity is where my focus is growing. Technical support showed me how systems fail; SEO showed me
               how visibility attracts attention, including the wrong kind. I&apos;m now studying security seriously,
               through coursework and hands-on labs, alongside interests in web development and AI/ML.
+            </p>
+            <p data-reveal>
+              I write about where these fields meet in the{" "}
+              <Link href="/blog" className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent">
+                journal
+              </Link>
+              , from{" "}
+              <Link
+                href="/blog/hacked-website-seo"
+                className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent"
+              >
+                spotting a hacked website through its SEO
+              </Link>{" "}
+              to{" "}
+              <Link
+                href="/blog/ai-hallucination-seo-content"
+                className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent"
+              >
+                fact-checking AI-written content
+              </Link>
+              .
             </p>
           </div>
         </div>

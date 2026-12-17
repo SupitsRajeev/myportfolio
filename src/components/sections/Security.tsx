@@ -1,4 +1,5 @@
 import { ShieldCheck } from "lucide-react";
+import Link from "next/link";
 import { Reveal } from "@/components/animations/Reveal";
 import { DraftBadge, MaybeTbc } from "@/components/ui/DraftBadge";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -27,7 +28,19 @@ export function Security({ index = 4 }: { index?: number }) {
               Visibility makes a site a target<span className="text-accent">.</span>
             </>
           }
-          intro="Alongside SEO, cybersecurity is my main area of study. Technical support and search work taught me how websites break and how they get found. Security is learning how they get attacked, and how to stop it."
+          intro={
+            <>
+              Alongside SEO, cybersecurity is my main area of study. Technical support and search work taught me how websites break
+              and how they get found. Security is learning how they get attacked, and how to stop it. Read more in{" "}
+              <Link
+                href="/blog/hacked-website-seo"
+                className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent"
+              >
+                when a hacked website stops ranking
+              </Link>
+              .
+            </>
+          }
         />
       </Reveal>
 
