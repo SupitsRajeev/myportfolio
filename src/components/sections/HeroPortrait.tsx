@@ -10,8 +10,9 @@ import { cn } from "@/lib/cn";
  * (pre-rendered per theme, shadows→bg tone, highlights→lime), with
  * - a tiny original spider hanging from the arch's keystone on a silk thread,
  *   bobbing and swaying (an ordinary spider, not any character),
- * - click/tap the photo: the spider drops off its thread and four smaller ones
- *   follow, running laps of the photo's edge in both directions,
+ * - click/tap the photo: a swarm of spiders crawls in from the edges and
+ *   wanders all over it (the hanging one joins and returns); each click adds
+ *   another wave, up to three at once,
  * - a 3D tilt + light glare that follow the cursor,
  * - a slow scan line sweeping the photo,
  * - hobby chips underneath.
@@ -76,28 +77,78 @@ function Spider({ motion, speed = 1 }: { motion: boolean; speed?: number }) {
 }
 
 
-/* ── Spider walk (click/tap the photo) ─────────────────────────────────────
-   Walkers trace the photo's edge, 2 units inside it, in SVG units.        */
+/* ── Spider swarm (click/tap the photo) ────────────────────────────────────
+   Each click releases a wave of spiders that crawl in from the photo's edge,
+   wander across it on smooth random paths and leave again. SVG units.      */
 const REST_Y = ANCHOR_Y + HANG + 1; // where the hanging spider rests
-const EDGE = { top: 15.33, right: 108, left: 12, bottom: 144.67, mid: CY, r: 48 };
-const LAP = {
-  cw: `A ${EDGE.r} ${EDGE.r} 0 0 1 ${EDGE.right} ${EDGE.mid} L ${EDGE.right} ${EDGE.bottom} L ${EDGE.left} ${EDGE.bottom} L ${EDGE.left} ${EDGE.mid} A ${EDGE.r} ${EDGE.r} 0 0 1 ${CX} ${EDGE.top}`,
-  ccw: `A ${EDGE.r} ${EDGE.r} 0 0 0 ${EDGE.left} ${EDGE.mid} L ${EDGE.left} ${EDGE.bottom} L ${EDGE.right} ${EDGE.bottom} L ${EDGE.right} ${EDGE.mid} A ${EDGE.r} ${EDGE.r} 0 0 0 ${CX} ${EDGE.top}`,
-};
-/** Drop off the thread, run a lap, then return to the thread (main) or vanish into the keystone. */
-const walkPath = (dir: "cw" | "ccw", home: boolean) =>
-  `M ${CX} ${REST_Y} L ${CX} ${EDGE.top} ${LAP[dir]} L ${CX} ${home ? REST_Y : ANCHOR_Y}`;
+const PHOTO = { left: 10, right: 110, top: 13.33, bottom: 146.67, r: 50 };
+const SPEED = 30; // SVG units per second
+const clampDur = (d: number) => Math.min(8, Math.max(4, d)); // seconds per spider
+const PER_WAVE = 24;
+const MAX_WAVES = 3;
 
-const WALKERS = [
-  { dir: "cw", delay: 0, dur: 6.5, scale: 1, home: true },
-  { dir: "ccw", delay: 0.35, dur: 5.6, scale: 0.7, home: false },
-  { dir: "cw", delay: 0.8, dur: 6.2, scale: 0.6, home: false },
-  { dir: "ccw", delay: 1.2, dur: 7, scale: 0.75, home: false },
-  { dir: "cw", delay: 1.6, dur: 5.8, scale: 0.55, home: false },
-] as const;
-const WALK_MS = Math.max(...WALKERS.map((w) => w.delay + w.dur)) * 1000 + 150;
+type Pt = [number, number];
+type WalkerSpec = { path: string; dur: number; delay: number; scale: number; home: boolean };
+type Wave = { id: number; walkers: WalkerSpec[]; ms: number };
 
-function Walker({ dir, delay, dur, scale, home, halo }: (typeof WALKERS)[number] & { halo: string }) {
+const rand = (a: number, b: number) => a + Math.random() * (b - a);
+// Spread the swarm's entrances over ~2.5 s so it streams in rather than popping.
+const ENTRY_SPREAD = 2.5;
+
+/** Top of the arched photo at x (semicircle over the rectangle). */
+const archTop = (x: number) => CY - Math.sqrt(Math.max(0, PHOTO.r ** 2 - (x - CX) ** 2));
+
+/** A random point inside the photo, `pad` units in from the edge. */
+function inside(pad = 6): Pt {
+  const x = rand(PHOTO.left + pad, PHOTO.right - pad);
+  return [x, rand(archTop(x) + pad, PHOTO.bottom - pad)];
+}
+
+/** A random point on the photo's edge (arch or sides or bottom), just inside it. */
+function onEdge(): Pt {
+  const side = Math.floor(rand(0, 4));
+  if (side === 0) {
+    const a = rand(Math.PI * 1.05, Math.PI * 1.95); // along the arch
+    return [CX + (PHOTO.r - 1.5) * Math.cos(a), CY + (PHOTO.r - 1.5) * Math.sin(a)];
+  }
+  if (side === 1) return [PHOTO.left + 1.5, rand(CY, PHOTO.bottom - 2)];
+  if (side === 2) return [PHOTO.right - 1.5, rand(CY, PHOTO.bottom - 2)];
+  return [rand(PHOTO.left + 4, PHOTO.right - 4), PHOTO.bottom - 1.5];
+}
+
+/** Smooth path through points (Catmull-Rom → cubic Bézier) and its approximate length. */
+function smooth(pts: Pt[]) {
+  const f = (n: number) => n.toFixed(2);
+  let d = `M ${f(pts[0][0])} ${f(pts[0][1])}`;
+  let len = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] ?? pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] ?? p2;
+    const c1: Pt = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2: Pt = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C ${f(c1[0])} ${f(c1[1])} ${f(c2[0])} ${f(c2[1])} ${f(p2[0])} ${f(p2[1])}`;
+    len += Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) * 1.1;
+  }
+  return { d, len };
+}
+
+function makeWave(id: number, withMain: boolean): Wave {
+  const walkers: WalkerSpec[] = [];
+  if (withMain) {
+    // The hanging spider: drops off its thread, roams, and climbs back.
+    const { d, len } = smooth([[CX, REST_Y], inside(), inside(), inside(), inside(), [CX, REST_Y + 6], [CX, REST_Y]]);
+    walkers.push({ path: d, dur: clampDur(len / SPEED), delay: 0, scale: 1, home: true });
+  }
+  for (let i = 0; i < PER_WAVE; i++) {
+    const stops = Array.from({ length: Math.floor(rand(2, 5)) }, () => inside());
+    const { d, len } = smooth([onEdge(), ...stops, onEdge()]);
+    const scale = rand(0.4, 0.8);
+    walkers.push({ path: d, dur: clampDur(len / (SPEED * rand(0.8, 1.35))), delay: rand(0.1, ENTRY_SPREAD), scale, home: false });
+  }
+  const ms = Math.max(...walkers.map((w) => w.delay + w.dur)) * 1000 + 200;
+  return { id, walkers, ms };
+}
+
+function Walker({ path, delay, dur, scale, home }: WalkerSpec) {
   const motionRef = useRef<SVGAnimateMotionElement>(null);
   const fadeRef = useRef<SVGAnimateElement>(null);
   useEffect(() => {
@@ -106,17 +157,17 @@ function Walker({ dir, delay, dur, scale, home, halo }: (typeof WALKERS)[number]
     fadeRef.current?.beginElementAt(delay);
   }, [delay]);
   return (
-    <g opacity="0" filter={`url(#${halo})`}>
+    <g opacity="0">
       <animate
         ref={fadeRef}
         attributeName="opacity"
         begin="indefinite"
         dur={`${dur}s`}
-        values={home ? "1;1;1" : "0;1;1;0"}
-        keyTimes={home ? "0;0.5;1" : "0;0.04;0.94;1"}
+        values={home ? "1;1" : "0;1;1;0"}
+        keyTimes={home ? "0;1" : "0;0.06;0.92;1"}
         fill="freeze"
       />
-      <animateMotion ref={motionRef} begin="indefinite" dur={`${dur}s`} path={walkPath(dir, home)} rotate="auto" fill="freeze" />
+      <animateMotion ref={motionRef} begin="indefinite" dur={`${dur}s`} path={path} rotate="auto" fill="freeze" />
       {/* rotate so the head (−y) leads along the path (+x) */}
       <g transform={`rotate(90) scale(${scale})`}>
         <Spider motion speed={2.6} />
@@ -138,14 +189,18 @@ export function HeroPortrait({
 }) {
   const root = useRef<HTMLElement>(null);
   const [motion, setMotion] = useState(false);
-  const [walking, setWalking] = useState(false);
+  const [waves, setWaves] = useState<Wave[]>([]);
+  const nextWave = useRef(0);
   const halo = `spider-halo-${useId().replace(/:/g, "")}`;
+  // The hanging spider is away while a wave it joined is still running.
+  const mainAway = waves.some((w) => w.walkers.some((k) => k.home));
 
-  useEffect(() => {
-    if (!walking) return;
-    const t = window.setTimeout(() => setWalking(false), WALK_MS);
-    return () => window.clearTimeout(t);
-  }, [walking]);
+  const release = () => {
+    if (waves.length >= MAX_WAVES) return;
+    const wave = makeWave(nextWave.current++, !mainAway);
+    setWaves((ws) => [...ws, wave]);
+    window.setTimeout(() => setWaves((ws) => ws.filter((w) => w.id !== wave.id)), wave.ms);
+  };
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: no-preference)");
@@ -218,10 +273,9 @@ export function HeroPortrait({
           {motion && (
             <button
               type="button"
-              onClick={() => setWalking(true)}
-              disabled={walking}
-              aria-label="Send the spiders on a walk around the photo"
-              className="absolute inset-0 z-[5] cursor-pointer rounded-t-full outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset disabled:cursor-default"
+              onClick={release}
+              aria-label="Release a swarm of spiders across the photo"
+              className="absolute inset-0 z-[5] cursor-pointer rounded-t-full outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset "
             />
           )}
         </div>
@@ -248,7 +302,7 @@ export function HeroPortrait({
           <path d={`M ${CX - R - 2.5},${BOTTOM} h 5 M ${CX + R - 2.5},${BOTTOM} h 5`} className="stroke-line-strong" strokeWidth="0.4" />
           <rect x={CX - 1.6} y={ANCHOR_Y - 1.6} width="3.2" height="3.2" transform={`rotate(45 ${CX} ${ANCHOR_Y})`} className="fill-accent" />
 
-          <g className={walking ? "invisible" : undefined}>
+          <g className={mainAway ? "invisible" : undefined}>
             {motion && (
               <animateTransform
                 attributeName="transform"
@@ -283,7 +337,10 @@ export function HeroPortrait({
             </g>
           </g>
 
-          {walking && WALKERS.map((w, i) => <Walker key={i} {...w} halo={halo} />)}
+          {/* one halo filter for the whole swarm (cheaper than one per spider) */}
+          <g filter={`url(#${halo})`}>
+            {waves.map((wave) => wave.walkers.map((w, i) => <Walker key={`${wave.id}-${i}`} {...w} />))}
+          </g>
         </svg>
       </div>
 
