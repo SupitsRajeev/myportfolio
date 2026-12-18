@@ -21,9 +21,9 @@ export const toolGroups: ToolGroup[] = [
   {
     category: "Development",
     tools: [
-      { name: "HTML & CSS", draft: true },
-      { name: "WordPress", draft: true },
-      { name: "Python", draft: true },
+      { name: "HTML & CSS" },
+      { name: "WordPress" },
+      { name: "Python" },
     ],
   },
   {
@@ -39,9 +39,22 @@ export const toolGroups: ToolGroup[] = [
   {
     category: "IT & Support",
     tools: [
-      { name: "Windows & macOS troubleshooting", draft: true },
-      { name: "Networking basics", draft: true },
-      { name: "Ticketing / helpdesk tools", draft: true },
+      { name: "Windows & macOS troubleshooting" },
+      { name: "Networking basics" },
+      { name: "Ticketing / helpdesk tools" },
+    ],
+  },
+  {
+    // The stack of this repo (see package.json, netlify.toml)
+    category: "This site is built with",
+    tools: [
+      { name: "Next.js" },
+      { name: "React" },
+      { name: "TypeScript" },
+      { name: "Tailwind CSS" },
+      { name: "GSAP" },
+      { name: "Git & GitHub" },
+      { name: "Netlify" },
     ],
   },
   {
