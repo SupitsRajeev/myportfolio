@@ -1,6 +1,7 @@
 import { ArrowDown } from "lucide-react";
 import portraitDark from "../../../public/images/profile/rajeev-mountains-duotone-dark.webp";
 import portraitLight from "../../../public/images/profile/rajeev-mountains-duotone-light.webp";
+import { NameWave } from "@/components/animations/NameWave";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { HeroPortrait } from "@/components/sections/HeroPortrait";
 import { HeroSearch } from "@/components/sections/HeroSearch";
@@ -59,14 +60,16 @@ export function Hero() {
             />
           </div>
           <h1 id="hero-title" className="font-display font-medium md:col-span-8">
-            <span data-hero-line className="split-line text-display" style={{ "--i": 0 } as React.CSSProperties}>
-              <span>Rajeev</span>
-            </span>
-            <span data-hero-line className="split-line text-display" style={{ "--i": 1 } as React.CSSProperties}>
-              <span>
-                Neupane<span className="text-accent">.</span>
+            <NameWave>
+              <span data-hero-line className="split-line name-line text-display" style={{ "--i": 0 } as React.CSSProperties}>
+                <span>Rajeev</span>
               </span>
-            </span>
+              <span data-hero-line className="split-line name-line text-display" style={{ "--i": 1 } as React.CSSProperties}>
+                <span>
+                  Neupane<span className="text-accent">.</span>
+                </span>
+              </span>
+            </NameWave>
             <span data-hero-line className="split-line mt-5 text-h3 text-muted" style={{ "--i": 2 } as React.CSSProperties}>
               <span>{site.role}</span>
             </span>

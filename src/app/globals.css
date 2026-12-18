@@ -340,6 +340,45 @@
   }
 }
 
+/* Hero name: room for descenders (j, p) and for letters to lift (NameWave.tsx) */
+.name-line {
+  padding-block: 0.1em 0.24em;
+  margin-block: -0.1em -0.24em;
+}
+.name-char {
+  color: color-mix(in srgb, var(--color-accent) calc(var(--heat, 0) * 100%), currentColor);
+}
+
+/* Section titles: mask room so descenders are not clipped (TitleReveal.tsx) */
+.title-word-mask {
+  padding-block: 0.08em 0.2em;
+  margin-block: -0.08em -0.2em;
+}
+
+/* Words light up while reading (ReadingLight.tsx) */
+.lit-word {
+  color: color-mix(in srgb, var(--color-fg) calc(var(--lit, 0) * 100%), var(--color-muted));
+}
+
+/* Scroll progress line on the header; browsers without scroll timelines skip it */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      display: block;
+      transform-origin: 0 50%;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes scroll-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 /* Expand / collapse to natural height (ExpertiseList.tsx) */
 .fold {
   display: grid;

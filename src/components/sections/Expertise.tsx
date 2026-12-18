@@ -1,3 +1,5 @@
+import { Decode } from "@/components/animations/Decode";
+import { TitleReveal } from "@/components/animations/TitleReveal";
 import { ExpertiseList } from "@/components/sections/ExpertiseList";
 import { services } from "@/data/services";
 
@@ -9,11 +11,11 @@ export function Expertise() {
         <div className="md:col-span-4">
           <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
             <p className="label flex gap-3 text-subtle">
-              <span className="text-accent">§ 03</span> Expertise
+              <span className="text-accent">§ 03</span> <Decode text="Expertise" />
             </p>
-            <h2 id="expertise-title" className="mt-8 text-h2">
+            <TitleReveal id="expertise-title" className="mt-8 text-h2">
               What I do<span className="text-accent">.</span>
-            </h2>
+            </TitleReveal>
             <p className="mt-6 max-w-sm text-muted">
               Six disciplines, one goal: make the right pages findable, then make them worth finding.
             </p>

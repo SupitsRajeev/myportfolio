@@ -1,3 +1,4 @@
+import { ReadingLight } from "@/components/animations/ReadingLight";
 import { Reveal } from "@/components/animations/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -20,6 +21,7 @@ export function AboutIntro() {
       />
       <div className="mt-16 grid gap-12 md:grid-cols-12">
         <div className="space-y-6 text-lead text-muted md:col-span-6 md:col-start-4">
+          <ReadingLight className="space-y-6">
           <p data-reveal>
             I&apos;m Rajeev, an SEO professional based in Kathmandu. I started in technical support at ThinkMove
             Solutions, moved into SEO research and analysis, and went on to become the company&apos;s SEO Officer. It was a path
@@ -30,6 +32,7 @@ export function AboutIntro() {
             crawled and understood, and measure what actually changes. Beyond SEO, cybersecurity is my main focus of
             study: the natural next step for someone who started out keeping systems running.
           </p>
+          </ReadingLight>
           <div data-reveal className="pt-2">
             <ButtonLink href="/about" variant="text" className="text-base">
               More about me

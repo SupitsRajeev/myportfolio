@@ -1,3 +1,5 @@
+import { Decode } from "@/components/animations/Decode";
+import { TitleReveal } from "@/components/animations/TitleReveal";
 import { Reveal } from "@/components/animations/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { CopyEmail } from "@/components/ui/CopyEmail";
@@ -10,11 +12,11 @@ export function ContactCta({ index = 6 }: { index?: number }) {
     <Reveal as="section" id="contact" aria-labelledby="contact-title" className="section container-site">
       <div className="border-t border-line pt-6">
         <p className="label flex gap-3 text-subtle" data-reveal>
-          <span className="text-accent">§ {pad(index)}</span> Contact
+          <span className="text-accent">§ {pad(index)}</span> <Decode text="Contact" />
         </p>
-        <h2 id="contact-title" className="mt-10 text-h1 max-w-[16ch]" data-reveal>
+        <TitleReveal id="contact-title" className="mt-10 text-h1 max-w-[16ch]">
           Have a site that deserves to be found<span className="text-accent">?</span>
-        </h2>
+        </TitleReveal>
         <div className="mt-12 grid gap-10 md:grid-cols-12 md:items-end">
           <p className="text-lead text-muted md:col-span-5" data-reveal>
             Whether it&apos;s a role, a project or a question about search, I&apos;d like to hear about it. I usually

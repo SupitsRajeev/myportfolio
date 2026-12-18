@@ -183,3 +183,13 @@ Positioning stays **SEO-first plus cybersecurity** (Rajeev's choice). Cyber is p
 - **Tests:** tsc ✅ · eslint ✅ · build ✅ · headless Chrome, desktop + 390 px, both themes: search, accordion and terminal work, no overflow, no console errors, axe 0 violations on `/` · reduced motion checked. Lighthouse not re-run.
 - Removed the leftover Netlify bot branch from GitHub (its fix was already in `main`).
 - 2026-12-18 (b): Tools: Development (HTML & CSS, WordPress, Python) and IT & Support (Windows & macOS troubleshooting, networking basics, ticketing / helpdesk tools) published at Rajeev's request. New group "This site is built with" (Next.js, React, TypeScript, Tailwind CSS, GSAP, Git & GitHub, Netlify) with brand icons. They also appear in the terminal's `tools` command and the hero search. Still drafts: PageSpeed Insights, Google Workspace, Notion.
+
+## Update — 2026-12-18 (c): animations
+- Rajeev asked for some cool animations. All GSAP (already installed; SplitText and ScrambleText plugins) or CSS, all off under reduced motion:
+  - **Hero name** (`NameWave.tsx`): letters near the cursor lift and turn accent-coloured. Text is split only on the first mouse move, so load and touch devices are unaffected. Also fixed the clipped descenders of "j" and "p".
+  - **Section titles** (`TitleReveal.tsx`): words rise out of a mask. **Section labels** (`Decode.tsx`): decode from random characters.
+  - **About text** (`ReadingLight.tsx`): words light up from muted to foreground with scroll.
+  - **Terminal**: types its first command when scrolled into view; stops as soon as the visitor runs something.
+  - **Header**: scroll progress line (CSS scroll timeline; browsers without support skip it).
+- **Tests:** tsc ✅ · eslint ✅ · build ✅ · headless Chrome: home at desktop (both themes) and 390 px (dark), plus About, Journal, Work, Contact: axe 0, no overflow, no console errors, CLS 0 on home.
+- **Performance:** throttled mobile LCP (1.6 Mbps, 150 ms, 4× CPU; hero photo) ≈ 2.8 s, vs ≈ 2.6 s for the version before 2026-12-18. JS 275 KB vs 263 KB. Both slightly over the 2.5 s budget; loading the photo eagerly did not help. Re-check on the live URL.

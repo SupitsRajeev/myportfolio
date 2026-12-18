@@ -197,6 +197,7 @@ export function SiteHeader() {
           </Dialog.Root>
         </div>
       </div>
+      <div aria-hidden className="scroll-progress pointer-events-none absolute inset-x-0 -bottom-px h-0.5 bg-accent" />
     </header>
   );
 }
