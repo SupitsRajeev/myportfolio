@@ -12,7 +12,7 @@ export function Tools({ index = 2 }: { index?: number }) {
       <SectionHeader index={index} eyebrow="Toolkit" id="tools-title" title="The tools behind the work." />
       <div className="mt-16 grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((g) => (
-          <div key={g.category} data-reveal className="border-r border-b border-line p-6 md:p-8">
+          <div key={g.category} data-reveal data-spot className="spot border-r border-b border-line p-6 md:p-8">
             <h3 className="label text-subtle">{g.category}</h3>
             <ul className="mt-6 space-y-3">
               {g.tools.map((t) => (

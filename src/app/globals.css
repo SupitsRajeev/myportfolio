@@ -309,6 +309,68 @@
   }
 }
 
+/* Cards with a soft glow that follows the cursor (Spotlight.tsx) */
+.spot {
+  position: relative;
+}
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(
+    20rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--color-accent-fill) 11%, transparent),
+    transparent 70%
+  );
+}
+[data-theme="light"] .spot::after {
+  background: radial-gradient(
+    20rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--color-accent-fill) 30%, transparent),
+    transparent 70%
+  );
+  mix-blend-mode: multiply;
+}
+@media (hover: hover) and (pointer: fine) {
+  .spot:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Expand / collapse to natural height (ExpertiseList.tsx) */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.5s var(--ease-out-expo),
+    opacity 0.3s;
+}
+.fold[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+@media (scripting: none) {
+  .fold {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+/* New search results and terminal output */
+@media (prefers-reduced-motion: no-preference) {
+  .pop-in {
+    animation: pop-in 0.35s var(--ease-out-expo) calc(var(--i, 0) * 50ms) both;
+  }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
 /* Theme switch: circular reveal from the toggle (View Transitions API). */
 ::view-transition-old(root),
 ::view-transition-new(root) {

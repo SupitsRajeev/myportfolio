@@ -1,18 +1,45 @@
-import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { Reveal } from "@/components/animations/Reveal";
+import { Terminal } from "@/components/sections/Terminal";
 import { DraftBadge, MaybeTbc } from "@/components/ui/DraftBadge";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { securityFocus } from "@/data/security";
-import { getPractice } from "@/lib/content";
+import { site } from "@/data/site";
+import { getArticles, getCertifications, getPractice, getToolGroups } from "@/lib/content";
 import { pad } from "@/lib/format";
 import { securityHeaders } from "@/lib/security-headers";
 import { SITE_HOST } from "@/lib/url";
 
+/** Terminal output, taken from the same data the page renders. */
+function terminalCommands() {
+  return {
+    help: [
+      { label: "whoami", text: "who I am" },
+      { label: "headers", text: "security headers this site sends" },
+      { label: "focus", text: "what I'm studying" },
+      { label: "tools", text: "what I work with" },
+      { label: "certs", text: "certifications" },
+      { label: "articles", text: "what I've written" },
+      { label: "contact", text: "how to reach me" },
+      { label: "clear", text: "empty the screen" },
+    ],
+    whoami: [{ text: site.description }],
+    headers: securityHeaders.map((h) => ({ label: h.key.toLowerCase(), text: h.value })),
+    focus: securityFocus.map((f) => ({ label: f.title, text: f.topics.join(", ") })),
+    tools: getToolGroups().map((g) => ({ label: g.category, text: g.tools.map((t) => t.name).join(", ") })),
+    certs: getCertifications().map((c) => ({ label: c.issuer, text: c.name })),
+    articles: getArticles().map((a) => ({ text: a.title, href: `/blog/${a.slug}` })),
+    contact: [
+      ...(site.availability ? [{ text: site.availability.label }] : []),
+      { text: "Send me a message", href: "/contact" },
+    ],
+  };
+}
+
 /**
  * Cybersecurity section. Signature element: the real security headers this
- * site sends (same constant that configures the server), shown as a
- * terminal readout — a claim the visitor can verify themselves.
+ * site sends (same constant that configures the server), shown in a small
+ * working terminal — a claim the visitor can verify themselves.
  */
 export function Security({ index = 4 }: { index?: number }) {
   const practice = getPractice();
@@ -47,7 +74,7 @@ export function Security({ index = 4 }: { index?: number }) {
       <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-12">
         <Reveal as="ol" className="grid min-w-0 self-start border-t border-l border-line sm:grid-cols-2 lg:col-span-7">
           {securityFocus.map((area, i) => (
-            <li key={area.title} data-reveal className="flex flex-col border-r border-b border-line p-6 md:p-8">
+            <li key={area.title} data-reveal data-spot className="spot flex flex-col border-r border-b border-line p-6 md:p-8">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs text-accent">{pad(i + 1)}</span>
                 <span className="label border border-line px-2 py-0.5 text-[0.625rem] text-subtle">Studying</span>
@@ -67,33 +94,9 @@ export function Security({ index = 4 }: { index?: number }) {
 
         <div className="min-w-0 space-y-10 lg:col-span-5">
           <Reveal>
-            <figure data-reveal className="border border-line bg-surface font-mono text-[0.8125rem] leading-relaxed">
-              <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-                <span aria-hidden className="size-2.5 rounded-full bg-line-strong" />
-                <span aria-hidden className="size-2.5 rounded-full bg-line-strong" />
-                <span aria-hidden className="size-2.5 rounded-full bg-line-strong" />
-                <span className="label ml-2 text-subtle">response headers</span>
-              </div>
-              <div className="overflow-x-auto p-5" tabIndex={0} role="region" aria-label="Security headers sent by this site">
-                <p className="text-subtle">
-                  <span className="text-accent">$</span> curl -sI https://{SITE_HOST}
-                </p>
-                <ul className="mt-3 space-y-1.5">
-                  {securityHeaders.map((h) => (
-                    <li key={h.key} className="flex gap-2 whitespace-nowrap">
-                      <ShieldCheck aria-hidden className="mt-0.5 size-3.5 shrink-0 text-accent" />
-                      <span>
-                        <span className="text-fg">{h.key.toLowerCase()}</span>
-                        <span className="text-subtle">: {h.value}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <figcaption className="border-t border-line px-5 py-3 font-sans text-xs text-muted">
-                The security headers this site actually sends. Check them in your browser&apos;s dev tools.
-              </figcaption>
-            </figure>
+            <div data-reveal>
+              <Terminal host={SITE_HOST} commands={terminalCommands()} />
+            </div>
           </Reveal>
 
           {practice.length > 0 && (

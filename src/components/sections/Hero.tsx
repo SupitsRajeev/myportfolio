@@ -1,18 +1,20 @@
-import { ArrowDown, Check } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import portraitDark from "../../../public/images/profile/rajeev-mountains-duotone-dark.webp";
 import portraitLight from "../../../public/images/profile/rajeev-mountains-duotone-light.webp";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { HeroPortrait } from "@/components/sections/HeroPortrait";
+import { HeroSearch } from "@/components/sections/HeroSearch";
 import { DraftBadge } from "@/components/ui/DraftBadge";
 import { experience } from "@/data/experience";
 import { site } from "@/data/site";
 import { SHOW_DRAFTS } from "@/lib/drafts";
+import { getSearchIndex } from "@/lib/search";
 import { SITE_HOST } from "@/lib/url";
 
 /**
- * Hero. Signature element: a search-result "snippet" of Rajeev himself —
- * the brand idea (being findable) expressed literally. Checks shown in the
- * snippet are true properties of this site, not invented metrics.
+ * Hero. Signature element: a working search box whose default result is
+ * Rajeev himself — the brand idea (being findable) expressed literally.
+ * Checks shown are true properties of this site, not invented metrics.
  */
 export function Hero() {
   const latest = experience[0] && { organisation: experience[0].organisation, role: experience[0].roles[0] };
@@ -97,40 +99,14 @@ export function Hero() {
             </div>
           </div>
 
-          <figure
-            className="border border-line bg-surface/80 p-5 md:col-span-6 md:col-start-7 lg:col-span-5 lg:col-start-8"
-            data-hero-fade
-          >
-            <figcaption className="label mb-4 flex justify-between text-subtle">
-              <span>Search result preview</span>
-              <span aria-hidden>01</span>
-            </figcaption>
-            <div className="flex items-center gap-3">
-              <span aria-hidden className="grid size-7 place-items-center rounded-full bg-surface-2 font-mono text-[0.625rem]">
-                RN
-              </span>
-              <div className="text-xs leading-tight">
-                <p className="text-fg">{site.name}</p>
-                <p className="text-subtle">
-                  {SITE_HOST} › about
-                </p>
-              </div>
-            </div>
-            <p className="mt-3 font-display text-xl leading-snug tracking-tight text-serp">
-              {site.name} | {site.role} in {site.location.city}
-            </p>
-            <p className="mt-1.5 text-sm text-muted">
-              Technical SEO, content strategy, local SEO and analytics, planned around how people actually search, and measured by what it changes.
-            </p>
-            <ul className="label mt-4 flex flex-wrap gap-x-4 gap-y-2 text-subtle">
-              {["Indexed", "Mobile-friendly", "Structured data"].map((c) => (
-                <li key={c} className="flex items-center gap-1.5">
-                  <Check aria-hidden className="size-3 text-accent" />
-                  {c}
-                </li>
-              ))}
-            </ul>
-          </figure>
+          <div className="min-w-0 md:col-span-6 md:col-start-7 lg:col-span-5 lg:col-start-8" data-hero-fade>
+            <HeroSearch
+              index={getSearchIndex()}
+              host={SITE_HOST}
+              name={site.name}
+              title={`${site.name} | ${site.role} in ${site.location.city}`}
+            />
+          </div>
         </div>
 
         <div className="flex items-end gap-6 border-t border-line pt-5" data-hero-fade style={{ "--i": 3 } as React.CSSProperties}>
